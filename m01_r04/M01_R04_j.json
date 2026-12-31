@@ -1,7 +1,6 @@
 {
   "run": {
     "audit_id": "M01_R04_j",
-    "agent": "sci-m01-math-astra",
     "started": "2026-12-29T07:44:52+00:00",
     "pins": {
       "openai/math": "0364b3e06d1c",
@@ -56,7 +55,6 @@
       "tempered-fundamental-groups": 3
     },
     "wall": 13200,
-    "account": "0780",
     "auto_submit": false,
     "submitted": false,
     "permitted_axioms": [
@@ -84,7 +82,7 @@
       "seconds": 10.56
     },
     "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
-    "go": "warning: both GOPATH and GOROOT are the same directory (/content/m01-4nsqi4b_/go); see https://go.dev/wiki/InstallTroubleshooting\ngo version go1.26.0 linux/amd64"
+    "go": "warning: both GOPATH and GOROOT are the same directory (<runner_workdir>/go); see https://go.dev/wiki/InstallTroubleshooting\ngo version go1.26.0 linux/amd64"
   },
   "driver_compile": {
     "rc": 0,

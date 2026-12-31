@@ -1,0 +1,318 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2.5em}
+
+\title{Dual-Kernel Replay and Compatibility-Bridge Audit of Dependency Patches in \texttt{openai/math} (Lean 4.34.1)}
+\author{Zining Li \\ Independent Researcher}
+\date{December 31, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We audit the dependency patches shipped in \texttt{openai/math} at commit \texttt{0364b3e06d1c} under its pinned Lean 4.34.1 toolchain (\texttt{5045d0056413}). The repository pins 59 manifest dependencies and carries 27 patch files: 24 patches modify 703 Lean source files, and 3 patches alter build configuration without touching Lean source files. We replay all 24 source-modifying packages through both the Lean 4.34.1 kernel and the independent \texttt{nanoda} checker via Comparator, recording 691 root-bearing modules, 12 zero-root modules (all accounted for, including one module split across 5 submodules and 30 named blocks), 23,078 entry roots, 1,481,384 matching declarations (summed over per-package transitive closures with cross-package overlap), and 13,127,493,231 export bytes. Every package passed both kernels using axioms inside \{\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}\}. We then test 7 specification-drift and compatibility groups (13 bridge theorems) covering header edits, helper relocation, visibility flips, and API resolution in \texttt{AINTLIB}, \texttt{ClassFieldTheory}, \texttt{gromov}, \texttt{carleson}, and \texttt{PrimeNumberTheoremAnd}. All 13 bridge theorems pass both kernels with zero \texttt{sorry} proofs and permitted axioms alone. The companion archive (19 files, 66,801 bytes, zero \texttt{.lean} files) ships sanitized JSON receipts and a standard-library Python verifier that passes 7/7 destructive negative controls under \texttt{env -i}. We disclose kernel Landlock unavailability during execution, an \texttt{oka} wall-budget retry, and the boundary of this audit: we check dependency-patch replay under Lean 4.34.1 without auditing unformalized manuscripts or claiming mathematical novelty.
+\end{abstract}
+
+\section{Introduction and Audit Scope}
+
+The \texttt{openai/math} repository \cite{openaiMath2026} collects 764 mathematical manuscripts grouped into 382 families, with roughly 42\% of top-line results accompanied by Lean 4 \cite{deMoura2021} formalizations built atop Mathlib \cite{mathlib2020,mathlib4Pin2026}. To compile those formalizations against a single pinned compiler, \texttt{openai/math} freezes \texttt{leanprover/lean4:v4.34.1} \cite{lean4v4341} and ships 27 patch files in \texttt{lean/patches/} targeting pinned upstream repositories in \texttt{lean/lake-manifest.json}.
+
+Patching upstream Lean libraries introduces two distinct risks. First, a patch could fail kernel verification, introduce extra axioms, or silently alter the working tree of a dependency. Second, a patch can alter theorem headers, move definitions into Mathlib or sibling namespaces, or flip visibility modifiers in ways that break downstream callers written against the unpatched interface.
+
+We examine both risks inside two rounds of recorded runs:
+\begin{itemize}
+\item \textbf{R04 (full patch replay):} verify all 59 manifest pins, apply and reverse-check all 27 patches, export all 703 patched Lean source files, and check every public theorem and definition root with both Lean 4.34.1 and \texttt{nanoda} \cite{nanodaLib2026}.
+\item \textbf{R05 (compatibility bridges):} construct 7 theorem groups (13 bridge theorems) that probe specific header, namespace, visibility, and API differences across \texttt{AINTLIB} \cite{aintlib2026}, \texttt{ClassFieldTheory} \cite{classFieldTheory2026}, \texttt{gromov} \cite{gromov2026}, \texttt{carleson} \cite{carleson2026}, and \texttt{PrimeNumber\allowbreak TheoremAnd} \cite{pntAnd2026}.
+\end{itemize}
+
+This report audits commit \texttt{0364b3e06d1c} (December 27, 2026 UTC) using Lean 4.34.1. We do not audit unformalized PDFs, do not evaluate proof novelty, and do not re-verify the upstream Lean files of \texttt{openai/math} beyond the dependency patches and bridge probes documented here.
+
+\section{Pinned Toolchain and Dual-Kernel Harness}
+
+Table~\ref{tab:pins} lists every pinned repository and build tool recorded in the session JSON receipts. Comparator \cite{comparator2026} coordinates each dual-kernel check: it builds challenge and solution modules, exports declarations with \texttt{lean4export} \cite{lean4export2026}, runs Lean 4.34.1, and invokes \texttt{nanoda} \cite{nanodaLib2026} with \texttt{enable\_nanoda = true}. The permitted axiom set is fixed to \{\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}\}.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Pinned repositories, compiler toolchain, and runner parameters.}
+\label{tab:pins}
+\begin{tabular}{@{}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.61\textwidth}@{}}
+\toprule
+Component & Pinned Commit / Version \\
+\midrule
+Target repository \cite{openaiMath2026} & \texttt{openai/math} @ \texttt{0364b3e06d1c} (2026-12-27 UTC) \\
+Lean compiler \cite{lean4v4341} & \texttt{leanprover/lean4:v4.34.1} (\texttt{5045d0056413}) \\
+Lake build tool & \texttt{Lake 5.0.0-src+5045d00} (Lean 4.34.1) \\
+Kernel harness \cite{comparator2026} & \texttt{leanprover/comparator} @ \texttt{d03acab154d2} \\
+Independent checker \cite{nanodaLib2026} & \texttt{ammkrn/nanoda\_lib} @ \texttt{7aa17cf6d5ac} \\
+Declaration exporter \cite{lean4export2026} & \texttt{leanprover/lean4export} @ \texttt{076e8e57707e} \\
+Sandbox wrapper \cite{landrun2026} & \texttt{Zouuup/landrun} @ \texttt{69e763080fda} \\
+Mathlib pin \cite{mathlib4Pin2026} & \texttt{mathlib4} @ \texttt{d13f23b723b8} (8,548 cached \texttt{.olean}s in \texttt{M01\_R04\_a}) \\
+Patched focus repos & \texttt{AINTLIB} (\texttt{160e446617a2}), \texttt{ClassFieldTheory} (\texttt{2eb22d6485af}), \texttt{carleson} (\texttt{306ae5b29300}), \texttt{gromov} (\texttt{8db79f13cf21}), \texttt{PrimeNumberTheoremAnd} (\texttt{c39a751132c8}) \\
+Host environment & Linux x86\_64, kernel \texttt{6.6.159+}, 8 vCPU, 50.99 GiB RAM, \texttt{rustc 1.101.0}, \texttt{go 1.26.0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Before replaying any package or bridge, each of the 8 recorded sessions ran positive and negative kernel controls. The positive control (\texttt{Challenge} / \texttt{TrueProof}, theorem \texttt{r03\_test}) returned \texttt{rc = 0} and \texttt{passed = true}. The negative control returned \texttt{rc = 1}, \texttt{passed = false}, and \texttt{caught\_sorryAx = true}, confirming that the harness rejects \texttt{sorryAx} before accepting audit output.
+
+Two execution caveats belong in the record. First, \texttt{landrun} \cite{landrun2026} logged \texttt{Landlock is not available on this kernel: the sandbox is disabled entirely} across the replay sessions; process isolation therefore relied on the container runtime rather than Linux Landlock. Second, 21 packages ran in interpreted mode during \texttt{M01\_R04\_a}, while \texttt{oka} and \texttt{AINTLIB} ran in \texttt{native} replay mode during \texttt{M01\_R04\_j} and \texttt{M01\_R04\_k} after the earlier attempt hit memory and wall limits.
+
+\section{R04 Patch Verification and Dual-Kernel Replay}
+
+\subsection{Manifest Pins and Patch Integrity}
+
+All sessions that completed dependency resolution verified 59 pinned entries in \texttt{lake-manifest.json} with \texttt{lake update} exiting \texttt{0}. All 27 files in \texttt{lean/patches/} passed forward application, reverse application, and tracked-tree checks in \texttt{M01\_R04\_a}, \texttt{M01\_R04\_b}, \texttt{M01\_R04\_i}, \texttt{M01\_R04\_j}, \texttt{M01\_R04\_k}, \texttt{M01\_R05\_b}, and \texttt{M01\_R05\_c}. Session \texttt{M01\_R04\_c} stopped after forward patch application, before reverse checks and dependency resolution. Three patches touch configuration files only (\texttt{lean\_sources = 0}):
+\begin{itemize}
+\item \texttt{SphereEversion} (\texttt{9c53f91e2a28}, 2 files, 539 bytes),
+\item \texttt{genl} (\texttt{ea2846c877d1}, 3 files, 6,516 bytes),
+\item \texttt{tate-curves-theta} (\texttt{ca6c2279d3ce}, 3 files, 4,905 bytes).
+\end{itemize}
+The remaining 24 patches modify 703 Lean source files in total.
+
+\subsection{Session History}
+
+Table~\ref{tab:sessions} summarizes all 8 session receipts archived in the verification bundle. No session reported \texttt{submitted = true} or \texttt{auto\_submit = true}.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Execution history of R04 and R05 audit sessions.}
+\label{tab:sessions}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Session & Role / Outcome & Wall (s) & Max RSS (KiB) & Mode / Note \\
+\midrule
+\texttt{M01\_R04\_a} & 21 packages passed & n/a & n/a & \texttt{ended = null}; no final record \\
+\texttt{M01\_R04\_b} & Stopped pre-package & n/a & n/a & Passed controls, 27 patches, 59 pins \\
+\texttt{M01\_R04\_c} & Stopped mid-patch & n/a & n/a & Passed controls, forward-apply only \\
+\texttt{M01\_R04\_i} & \texttt{ClassFieldTheory} pass; \texttt{oka} timeout & 13,200.05 & n/a & \texttt{TimeoutError} on \texttt{oka} \\
+\texttt{M01\_R04\_j} & \texttt{oka} passed & 11,402.75 & 8,671,324 & \texttt{native}; tracked check clean \\
+\texttt{M01\_R04\_k} & \texttt{AINTLIB} passed & 2,866.60 & 8,461,580 & \texttt{native}; tracked check clean \\
+\texttt{M01\_R05\_b} & 6 bridge groups (10 thms) & 5,354.09 & n/a & Tracked check clean \\
+\texttt{M01\_R05\_c} & \texttt{Wiener} bridge (3 thms) & 866.96 & n/a & Tracked check clean \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Per-Package Replay Results}
+
+All 24 source-modifying packages passed export, Lean 4.34.1 checking, and \texttt{nanoda} checking with \texttt{rc = 0} and \texttt{tree\_rechecked = true}. In every package receipt, \texttt{nanoda} printed \texttt{Checked N declarations with no errors}, where \texttt{N} equals both \texttt{lean\_constants} and \texttt{closure}. Table~\ref{tab:r04} reports the full 24-package breakdown. Totals sum per-package transitive dependency closures, so the 1,481,384 declaration count includes cross-package overlap from Mathlib and shared libraries.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{R04 dual-kernel replay results across all 24 source-modifying dependency packages.}
+\label{tab:r04}
+\begin{tabular}{@{}lllrrrrr@{}}
+\toprule
+Package & Session & Mode & Files & Roots & Decls & ZR & Export (bytes) \\
+\midrule
+\texttt{HexBareiss} & \texttt{R04\_a} & interp. & 1 & 175 & 3,759 & 0 & 16,834,127 \\
+\texttt{lemmata} & \texttt{R04\_a} & interp. & 21 & 749 & 18,789 & 0 & 114,377,670 \\
+\texttt{cslib} & \texttt{R04\_a} & interp. & 1 & 47 & 4,053 & 0 & 15,013,681 \\
+\texttt{AbsorptionCutoff} & \texttt{R04\_a} & interp. & 2 & 121 & 52,753 & 0 & 361,268,019 \\
+\texttt{complexitylib} & \texttt{R04\_a} & interp. & 2 & 13 & 9,835 & 0 & 40,192,491 \\
+\texttt{formal-schemes} & \texttt{R04\_a} & interp. & 2 & 64 & 15,823 & 0 & 75,213,757 \\
+\texttt{tempered-fundamental-groups} & \texttt{R04\_a} & interp. & 3 & 86 & 41,344 & 0 & 332,696,371 \\
+\texttt{fixed-point-theorems} & \texttt{R04\_a} & interp. & 5 & 115 & 28,376 & 0 & 145,179,605 \\
+\texttt{StrongPNT} & \texttt{R04\_a} & interp. & 8 & 1,182 & 66,529 & 1 & 492,497,940 \\
+\texttt{Zeta3Irrational} & \texttt{R04\_a} & interp. & 9 & 141 & 74,387 & 1 & 562,842,398 \\
+\texttt{belyi} & \texttt{R04\_a} & interp. & 12 & 195 & 79,369 & 0 & 700,468,011 \\
+\texttt{heights} & \texttt{R04\_a} & interp. & 14 & 328 & 90,244 & 0 & 786,651,286 \\
+\texttt{rellich-kondrachov} & \texttt{R04\_a} & interp. & 15 & 181 & 45,920 & 0 & 292,349,502 \\
+\texttt{pi1} & \texttt{R04\_a} & interp. & 16 & 390 & 66,061 & 0 & 676,682,348 \\
+\texttt{elliptic-curves} & \texttt{R04\_a} & interp. & 19 & 256 & 55,870 & 0 & 570,761,537 \\
+\texttt{orbicurve-cores} & \texttt{R04\_a} & interp. & 23 & 599 & 95,674 & 0 & 925,098,430 \\
+\texttt{iut} & \texttt{R04\_a} & interp. & 26 & 771 & 96,572 & 0 & 985,561,023 \\
+\texttt{carleson} & \texttt{R04\_a} & interp. & 27 & 1,449 & 53,434 & 1 & 345,198,538 \\
+\texttt{PrimeNumberTheoremAnd} & \texttt{R04\_a} & interp. & 52 & 2,400 & 85,633 & 4 & 664,524,889 \\
+\texttt{gromov} & \texttt{R04\_a} & interp. & 60 & 884 & 84,889 & 1 & 729,135,955 \\
+\texttt{schoenflies-lean} & \texttt{R04\_a} & interp. & 66 & 4,722 & 39,332 & 0 & 256,169,716 \\
+\texttt{ClassFieldTheory} & \texttt{R04\_i} & interp. & 79 & 1,008 & 121,485 & 1 & 1,212,741,695 \\
+\texttt{oka} & \texttt{R04\_j} & native & 84 & 2,303 & 134,705 & 2 & 1,595,504,733 \\
+\texttt{AINTLIB} & \texttt{R04\_k} & native & 156 & 4,899 & 116,548 & 1 & 1,230,529,509 \\
+\midrule
+Total (24 packages) & -- & -- & 703 & 23,078 & 1,481,384 & 12 & 13,127,493,231 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Accounting for the 12 Zero-Root Modules}
+
+Of the 703 patched Lean files, 691 modules contribute at least one exported entry root and 12 modules contribute zero roots. An empty root list could hide deleted theorems, so we inspected every zero-root file in \texttt{zero\_root\_sources.json}. All 12 entries have \texttt{unexplained = []}; Table~\ref{tab:zr} summarizes each case.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Accounting for all 12 zero-root modules (\texttt{unexplained = []} for every row).}
+\label{tab:zr}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}rr>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\toprule
+Module (shortened prefix where nested) & Package & Imp. & Prior & Disposition \\
+\midrule
+\texttt{StrongPNT.Erdos970} & \texttt{StrongPNT} & 1 & 0 & Added aggregator \\
+\texttt{Zeta3Irrational} & \texttt{Zeta3Irrational} & 8 & 0 & Imports/header only \\
+\texttt{Carleson...ConditionallyCompleteLattice.Indexed} & \texttt{carleson} & 1 & 2 & Mathlib shim \\
+\texttt{PrimeNumber\allowbreak TheoremAnd.\allowbreak Catalan} & \texttt{PrimeNumber\allowbreak TheoremAnd} & 1 & 0 & Added aggregator \\
+\texttt{PrimeNumber\allowbreak TheoremAnd.\allowbreak Erdos970} & \texttt{PrimeNumber\allowbreak TheoremAnd} & 19 & 0 & Added aggregator \\
+\texttt{PrimeNumber\allowbreak TheoremAnd.\allowbreak SiegelZeros.\allowbreak HadamardSupport} & \texttt{PrimeNumber\allowbreak TheoremAnd} & 1 & 0 & Added aggregator \\
+\texttt{PrimeNumber\allowbreak TheoremAnd.\allowbreak ZetaFive} & \texttt{PrimeNumber\allowbreak TheoremAnd} & 5 & 0 & Added aggregator \\
+\texttt{Gromov.Laplace} & \texttt{gromov} & 12 & 0 & Imports/header only \\
+\texttt{ClassFieldTheory...FinitePadicAuxiliaryField} & \texttt{ClassFieldTheory} & 1 & 30 & Split into 5 modules \\
+\texttt{Oka...ModuleCat.Presheaf.Submodule} & \texttt{oka} & 2 & 2 & Mathlib shim \\
+\texttt{Oka...ModuleCat.Sheaf.Submodule} & \texttt{oka} & 2 & 8 & Mathlib shim \\
+\texttt{HasseWeil.Foundation.WronskianAux.CNorm} & \texttt{AINTLIB} & 1 & 0 & Unchanged import \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The largest zero-root case is \texttt{FinitePadicAuxiliaryField} in \texttt{ClassFieldTheory} \cite{classFieldTheory2026}. The patch splits 30 prior named declaration blocks into five chained modules carrying 40 exported roots total: \texttt{Existence} (2 blocks, 3 roots), \texttt{FixedFields} (5 blocks, 6 roots), \texttt{NormRestriction} (3 blocks, 2 roots), \texttt{Automorphisms} (10 blocks, 8 roots), and \texttt{Base} (10 blocks, 21 roots). Three declarations in \texttt{Automorphisms} changed from \texttt{private opaque} to \texttt{public opaque}.
+
+\section{R05 Compatibility Bridges and API Probes}
+
+R04 flags 5 symbols from earlier specification-drift triage (\texttt{HasseWeil.\allowbreak Ring.\allowbreak ord\_finset\_prod}, two \texttt{Herbrand} definitions, \texttt{GeneratesNS.\allowbreak F\_n\_conv\_mu\_lim}, and \texttt{vonMangoldt\_cheby}), alongside the \texttt{carleson} Mathlib shim and the split \texttt{ClassFieldTheory} opaques. In R05 we tested 7 groups comprising 13 bridge theorems against the patched repositories via Comparator with \texttt{enable\_nanoda = true}. Every bridge proof contains zero \texttt{sorry} tokens and zero new \texttt{axiom} declarations; each generated challenge file holds exactly one \texttt{sorry} per target theorem.
+
+Table~\ref{tab:r05} lists all 7 groups. Header equality compares original and patched declarations after removing all whitespace. All 13 bridge theorems passed Lean 4.34.1 and \texttt{nanoda}, kept the working tree clean (\texttt{tree\_rechecked = true}), and printed axioms inside \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{R05 compatibility-bridge results (7 groups, 13 theorems, all \texttt{rc = 0} and \texttt{tree\_rechecked = true}).}
+\label{tab:r05}
+\begin{tabular}{@{}lllrr>{\raggedright\arraybackslash}p{0.31\textwidth}@{}}
+\toprule
+Group & Package & Batch & Thms & Time (s) & Header Eq. (no ws) / Note \\
+\midrule
+\texttt{Ord} & \texttt{AINTLIB} & \texttt{R05\_b} & 1 & 61.23 & \texttt{[true]}; formatting only \\
+\texttt{Herbrand} & \texttt{ClassFieldTheory} & \texttt{R05\_b} & 2 & 43.34 & \texttt{[false, false]}; explicit \texttt{Type (max uG uB)}, legacy tactic \texttt{rc = 0} \\
+\texttt{Limit} & \texttt{gromov} & \texttt{R05\_b} & 1 & 489.04 & \texttt{[true]}; colon spacing only \\
+\texttt{Cheby} & \texttt{PrimeNumberTheoremAnd} & \texttt{R05\_b} & 1 & 113.38 & \texttt{[false]}; inlined \texttt{cheby}, \texttt{Coe} bridge \\
+\texttt{Moved} & \texttt{carleson} & \texttt{R05\_b} & 2 & 35.66 & Mathlib shim supplies both theorems \\
+\texttt{Visibility} & \texttt{ClassFieldTheory} & \texttt{R05\_b} & 3 & 3,739.92 & \texttt{[false, false, false]}; \texttt{private} to \texttt{public opaque} \\
+\texttt{Wiener} & \texttt{PrimeNumberTheoremAnd} & \texttt{R05\_c} & 3 & 100.67 & \texttt{[true, true, false]}; two-import predicate equality \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two API probe sets quantify downstream namespace drift in \texttt{PrimeNumber\allowbreak TheoremAnd} \cite{pntAnd2026}:
+\begin{itemize}
+\item From root \texttt{PrimeNumber\allowbreak TheoremAnd.\allowbreak Wiener} (\texttt{Cheby}): \texttt{vonMangoldt\_cheby} resolved (\texttt{rc = 0}), whereas \texttt{cheby}, \texttt{chebyWith}, and \texttt{Erdos970.cheby} returned \texttt{unknown} (\texttt{rc = 1}).
+\item After adding \texttt{import PrimeNumber\allowbreak TheoremAnd.\allowbreak Erdos970.\allowbreak Wiener} (\texttt{Wiener}): \texttt{cheby} and \texttt{chebyWith} remained \texttt{unknown} at root, while \texttt{cheby.bigO}, \texttt{Erdos970.\allowbreak cheby}, and \texttt{Erdos970.\allowbreak chebyWith} resolved (\texttt{rc = 0}).
+\end{itemize}
+In \texttt{Herbrand}, the patch added explicit \texttt{: Type (max uG uB)} return annotations while keeping the proof body unchanged. Both definitional-equality bridge theorems (\texttt{m01\_h0}, \texttt{m01\_hminus}) closed by \texttt{rfl}, and the legacy tactic-style elaboration check returned \texttt{rc = 0}.
+
+\section{Offline Verification and Negative Controls}
+
+The companion verification archive contains 19 files (66,801 bytes compressed, largest single file 87,542 bytes) and zero \texttt{.lean} files: the 14 sanitized JSON receipts and input files, the archived bridge generator \texttt{bridges.py} (retained for provenance without execution), \texttt{LICENSE} (MIT), \texttt{README.md}, \texttt{reproduce\_all.sh}, and \texttt{verify\_all.py}. We removed runner account and agent identifiers and replaced temporary working-directory prefixes with \texttt{<runner\_workdir>/}; no numeric counts, axiom lines, patch checks, or control verdicts changed.
+
+Running \texttt{verify\_all.py} under \texttt{env -i} \texttt{PATH="/usr/bin:/bin"} \texttt{OMP\_NUM\_THREADS=1} \texttt{PYTHONDONT\allowbreak WRITEBYTECODE=1} performs four checks using the Python 3 standard library:
+\begin{enumerate}
+\item Cross-checks all 6 R04 session receipts, 59 pins, 27 patches (noting \texttt{M01\_R04\_c} stopped after forward application), 24 packages against \texttt{audit\_r04.json} and \texttt{sources.json}, exact totals, and all 12 zero-root modules including the 5-module \texttt{ClassFieldTheory} split.
+\item Cross-checks both R05 sessions, all 7 bridge groups, 13 theorems, \texttt{sorry} counts, \texttt{\#print axioms} lines, stripped-whitespace header equality, \texttt{Cheby}/\texttt{Wiener} API probes, and \texttt{Herbrand} legacy tactic status.
+\item Executes 7 destructive negative controls on deep copies, asserting \texttt{ValueError} for each corruption: (i) decrement \texttt{HexBareiss} \texttt{nanoda\_declarations} by 1, (ii) replace \texttt{propext} with \texttt{sorryAx} in \texttt{Ord} axioms, (iii) drop \texttt{pkg\_AINTLIB} from \texttt{M01\_R04\_k}, (iv) inject \texttt{sorry} into the \texttt{Ord} bridge, (v) drop one \texttt{Wiener} API probe, (vi) append an entry to \texttt{Zeta3Irrational}'s \texttt{unexplained} list, and (vii) set \texttt{caught\_sorryAx = false} in \texttt{M01\_R04\_a}. All 7/7 corruptions are rejected.
+\item Scans all 19 files for private identifiers, email addresses, \texttt{.lean} files, binaries, symlinks, cache artifacts, Python syntax errors, and files exceeding 2 MiB (0 violations). In \texttt{M01\_R05\_c.json}, the token \texttt{@cheby.bigO} follows an escaped newline and represents Lean explicit-binder syntax rather than an email address; the verifier inspects decoded JSON strings to avoid that false positive.
+\end{enumerate}
+
+\section{Limitations and Reproducibility Boundary}
+
+Offline replay checks consistency across the recorded Lean 4.34.1 and \texttt{nanoda} audit receipts; it does not re-execute Lean, Lake, Comparator, or \texttt{nanoda}. Full kernel re-execution requires cloning \texttt{openai/math} at \texttt{0364b3e06d1c} with Lean 4.34.1, resolving the 59 pinned packages, compiling Comparator, \texttt{nanoda\_lib}, and \texttt{lean4export}, and running on a host with enough memory for \texttt{oka} and \texttt{AINTLIB} (recorded peak child RSS exceeded 8.4 GiB). As disclosed in Section~2, Landlock was unavailable on the execution kernel during these runs, and the 1,481,384 declaration count includes cross-package closure overlap.
+
+\section*{Data and Code Availability}
+
+Audit receipts, MIT-licensed verification scripts, and this manuscript source are prepared under CC-BY-4.0 (documentation and data) and MIT (code) in the companion verification archive \texttt{m01-openai-math-\allowbreak spec-drift-audit-\allowbreak r05-verification.tar.gz}.
+
+\begin{thebibliography}{14}
+
+\bibitem{deMoura2021}
+Leonardo de Moura and Sebastian Ullrich.
+\newblock The Lean 4 theorem prover and programming language.
+\newblock In \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science, pages 625--635, 2021.
+\newblock \url{https://doi.org/10.1007/978-3-030-79876-5_37}.
+
+\bibitem{mathlib2020}
+The mathlib Community.
+\newblock The Lean mathematical library.
+\newblock In \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs}, pages 367--381, 2020.
+\newblock \url{https://doi.org/10.1145/3372885.3373824}.
+
+\bibitem{openaiMath2026}
+OpenAI.
+\newblock \texttt{openai/math}: Mathematical manuscripts and Lean formalizations (commit \texttt{0364b3e06d1c}, 2026-12-27).
+\newblock \url{https://github.com/openai/math/commit/0364b3e06d1c}.
+
+\bibitem{lean4v4341}
+Lean Prover Organization.
+\newblock \texttt{leanprover/lean4}: Release \texttt{v4.34.1} (commit \texttt{5045d0056413}, 2026-09-24).
+\newblock \url{https://github.com/leanprover/lean4/commit/5045d0056413}.
+
+\bibitem{comparator2026}
+Lean Prover Organization.
+\newblock \texttt{leanprover/comparator} (commit \texttt{d03acab154d2}, 2026-09-14).
+\newblock \url{https://github.com/leanprover/comparator/commit/d03acab154d2}.
+
+\bibitem{nanodaLib2026}
+ammkrn.
+\newblock \texttt{ammkrn/nanoda\_lib} (commit \texttt{7aa17cf6d5ac}, 2026-11-30).
+\newblock \url{https://github.com/ammkrn/nanoda_lib/commit/7aa17cf6d5ac}.
+
+\bibitem{landrun2026}
+Zouuup.
+\newblock \texttt{Zouuup/landrun} (commit \texttt{69e763080fda}, 2026-12-23).
+\newblock \url{https://github.com/Zouuup/landrun/commit/69e763080fda}.
+
+\bibitem{lean4export2026}
+Lean Prover Organization.
+\newblock \texttt{leanprover/lean4export} (commit \texttt{076e8e57707e}, 2026-09-14).
+\newblock \url{https://github.com/leanprover/lean4export/commit/076e8e57707e}.
+
+\bibitem{mathlib4Pin2026}
+Joscha and mathlib4 contributors.
+\newblock \texttt{leanprover-community/mathlib4} (commit \texttt{d13f23b723b8}, 2026-09-24).
+\newblock \url{https://github.com/leanprover-community/mathlib4/commit/d13f23b723b8}.
+
+\bibitem{pntAnd2026}
+ajirving and PrimeNumberTheoremAnd contributors.
+\newblock \texttt{AlexKontorovich/\allowbreak PrimeNumberTheoremAnd} (commit \texttt{c39a751132c8}, 2026-10-01).
+\newblock \url{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/commit/c39a751132c8}.
+
+\bibitem{carleson2026}
+Michael Rothgang and carleson contributors.
+\newblock \texttt{fpvandoorn/carleson} (commit \texttt{306ae5b29300}, 2026-04-26).
+\newblock \url{https://github.com/fpvandoorn/carleson/commit/306ae5b29300}.
+
+\bibitem{classFieldTheory2026}
+n-yamaguchi-0729.
+\newblock \texttt{n-yamaguchi-0729/ClassFieldTheory} (commit \texttt{2eb22d6485af}, 2026-09-25).
+\newblock \url{https://github.com/n-yamaguchi-0729/ClassFieldTheory/commit/2eb22d6485af}.
+
+\bibitem{aintlib2026}
+Chris Birkbeck.
+\newblock \texttt{CBirkbeck/AINTLIB} (commit \texttt{160e446617a2}, 2026-09-01).
+\newblock \url{https://github.com/CBirkbeck/AINTLIB/commit/160e446617a2}.
+
+\bibitem{gromov2026}
+Aaron Hill.
+\newblock \texttt{Aaron1011/gromov} (commit \texttt{8db79f13cf21}, 2026-08-05).
+\newblock \url{https://github.com/Aaron1011/gromov/commit/8db79f13cf21}.
+
+\end{thebibliography}
+
+\end{document}
