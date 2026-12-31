@@ -1,0 +1,465 @@
+{
+  "run": {
+    "audit_id": "M01_R05_c",
+    "agent": "sci-m01-math-astra",
+    "started": "2026-12-29T13:21:20+00:00",
+    "pins": {
+      "openai/math": "0364b3e06d1c",
+      "leanprover/comparator": "d03acab154d2",
+      "ammkrn/nanoda_lib": "7aa17cf6d5ac",
+      "Zouuup/landrun": "69e763080fda"
+    },
+    "standard_cpu": false,
+    "system": "Linux",
+    "kernel": "6.6.159+",
+    "arch": "x86_64",
+    "ram_gib": 50.99,
+    "vcpu": 8,
+    "uid": 65534,
+    "free_gib": 225.7,
+    "wall_limit_s": 13200,
+    "max_map_count": 65530,
+    "glibc": "glibc.malloc.mmap_max=0:glibc.malloc.arena_max=1"
+  },
+  "plan": {
+    "id": "M01_R05_c",
+    "labels": [
+      "Wiener"
+    ],
+    "account": "0780",
+    "auto_submit": false,
+    "submitted": false,
+    "wall": 13200
+  },
+  "tools": {
+    "lean": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413…, Release)",
+    "lake": "Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)",
+    "prebuilt": true,
+    "exporter": "076e8e57707e",
+    "comparator_build": {
+      "rc": 0,
+      "seconds": 9.11
+    },
+    "nanoda_build": {
+      "rc": 0,
+      "seconds": 27.26
+    },
+    "landrun_build": {
+      "rc": 0,
+      "seconds": 9.97
+    },
+    "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "go": "warning: both GOPATH and GOROOT are the same directory (/content/m01-yflwbjgp/go); see https://go.dev/wiki/InstallTroubleshooting\ngo version go1.26.0 linux/amd64"
+  },
+  "controls": {
+    "positive": {
+      "rc": 0,
+      "seconds": 3.79,
+      "config": {
+        "challenge_module": "Challenge",
+        "theorem_names": [
+          "r03_test"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "solution_module": "TrueProof",
+        "enable_nanoda": true
+      },
+      "events": [
+        "Building Challenge",
+        "Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, r03_test, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge",
+        "Building TrueProof",
+        "Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, r03_test, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from TrueProof",
+        "Running nanoda kernel on solution",
+        "nanoda kernel accepts the solution",
+        "Running Lean default kernel on solution.",
+        "Lean default kernel accepts the solution",
+        "Your solution is okay!"
+      ],
+      "passed": true
+    },
+    "negative": {
+      "rc": 1,
+      "seconds": 4.24,
+      "diagnostic": "iOutParam, outParam] from Challenge\nBuilding BadProof\n[landrun:warn] 2026/12/29 13:25:30 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)\n[landrun:warn] 2026/12/29 13:25:30 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)\n[landrun:warn] 2026/12/29 13:25:30 Landlock is not available on this kernel: the sandbox is disabled entirely\n⚠ [2/3] Built BadProof (365ms)\nwarning: BadProof.lean:1:8: declaration uses `sorry`\nBuild completed successfully (3 jobs).\n[landrun:warn] 2026/12/29 13:25:30 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)\n[landrun:warn] 2026/12/29 13:25:30 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)\n[landrun:warn] 2026/12/29 13:25:30 Landlock is not available on this kernel: the sandbox is disabled entirely\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, r03_test, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from BadProof\nuncaught exception: Illegal axiom detected: 'sorryAx'",
+      "config": {
+        "challenge_module": "Challenge",
+        "theorem_names": [
+          "r03_test"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "solution_module": "BadProof",
+        "enable_nanoda": true
+      },
+      "events": [
+        "Building Challenge",
+        "Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, r03_test, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge",
+        "Building BadProof",
+        "Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, r03_test, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from BadProof",
+        "uncaught exception: Illegal axiom detected: 'sorryAx'"
+      ],
+      "passed": false
+    },
+    "caught_sorryAx": true
+  },
+  "patches": {
+    "AINTLIB": {
+      "pin": "160e446617a2",
+      "bytes": 1332380,
+      "forward": true,
+      "files": 158,
+      "lean_sources": 156,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "AbsorptionCutoff": {
+      "pin": "41c45c6d72e9",
+      "bytes": 5131,
+      "forward": true,
+      "files": 4,
+      "lean_sources": 2,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "ClassFieldTheory": {
+      "pin": "2eb22d6485af",
+      "bytes": 1319804,
+      "forward": true,
+      "files": 81,
+      "lean_sources": 79,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "HexBareiss": {
+      "pin": "fea7d537c145",
+      "bytes": 6838,
+      "forward": true,
+      "files": 1,
+      "lean_sources": 1,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "PrimeNumberTheoremAnd": {
+      "pin": "c39a751132c8",
+      "bytes": 1993197,
+      "forward": true,
+      "files": 55,
+      "lean_sources": 52,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "SphereEversion": {
+      "pin": "9c53f91e2a28",
+      "bytes": 539,
+      "forward": true,
+      "files": 2,
+      "lean_sources": 0,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "StrongPNT": {
+      "pin": "2f5835c32231",
+      "bytes": 1248207,
+      "forward": true,
+      "files": 10,
+      "lean_sources": 8,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "Zeta3Irrational": {
+      "pin": "e8785315a01c",
+      "bytes": 169130,
+      "forward": true,
+      "files": 11,
+      "lean_sources": 9,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "belyi": {
+      "pin": "9ce4d3f793d3",
+      "bytes": 18708,
+      "forward": true,
+      "files": 15,
+      "lean_sources": 12,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "carleson": {
+      "pin": "306ae5b29300",
+      "bytes": 233447,
+      "forward": true,
+      "files": 29,
+      "lean_sources": 27,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "complexitylib": {
+      "pin": "242879e6913c",
+      "bytes": 2163,
+      "forward": true,
+      "files": 3,
+      "lean_sources": 2,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "cslib": {
+      "pin": "254e30e6d429",
+      "bytes": 1136,
+      "forward": true,
+      "files": 1,
+      "lean_sources": 1,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "elliptic-curves": {
+      "pin": "bebec3fc9f26",
+      "bytes": 37979,
+      "forward": true,
+      "files": 22,
+      "lean_sources": 19,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "fixed-point-theorems": {
+      "pin": "770940ddf987",
+      "bytes": 23143,
+      "forward": true,
+      "files": 7,
+      "lean_sources": 5,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "formal-schemes": {
+      "pin": "51aa93507953",
+      "bytes": 7995,
+      "forward": true,
+      "files": 5,
+      "lean_sources": 2,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "genl": {
+      "pin": "ea2846c877d1",
+      "bytes": 6516,
+      "forward": true,
+      "files": 3,
+      "lean_sources": 0,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "gromov": {
+      "pin": "8db79f13cf21",
+      "bytes": 679242,
+      "forward": true,
+      "files": 63,
+      "lean_sources": 60,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "heights": {
+      "pin": "721496ca4c15",
+      "bytes": 22638,
+      "forward": true,
+      "files": 17,
+      "lean_sources": 14,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "iut": {
+      "pin": "d9465c111ec4",
+      "bytes": 55593,
+      "forward": true,
+      "files": 29,
+      "lean_sources": 26,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "lemmata": {
+      "pin": "a2dd430f283f",
+      "bytes": 32983,
+      "forward": true,
+      "files": 21,
+      "lean_sources": 21,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "oka": {
+      "pin": "75dcdc3faadd",
+      "bytes": 117028,
+      "forward": true,
+      "files": 87,
+      "lean_sources": 84,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "orbicurve-cores": {
+      "pin": "61616dcd77fb",
+      "bytes": 37139,
+      "forward": true,
+      "files": 26,
+      "lean_sources": 23,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "pi1": {
+      "pin": "ca7def953193",
+      "bytes": 21899,
+      "forward": true,
+      "files": 19,
+      "lean_sources": 16,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "rellich-kondrachov": {
+      "pin": "70f85d4c1bf9",
+      "bytes": 147331,
+      "forward": true,
+      "files": 15,
+      "lean_sources": 15,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "schoenflies-lean": {
+      "pin": "05a43d29cde0",
+      "bytes": 126127,
+      "forward": true,
+      "files": 68,
+      "lean_sources": 66,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "tate-curves-theta": {
+      "pin": "ca6c2279d3ce",
+      "bytes": 4905,
+      "forward": true,
+      "files": 3,
+      "lean_sources": 0,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "tempered-fundamental-groups": {
+      "pin": "2006651f52b7",
+      "bytes": 11824,
+      "forward": true,
+      "files": 6,
+      "lean_sources": 3,
+      "reverse": true,
+      "tracked_tree_matches": true
+    }
+  },
+  "resolution": {
+    "pins_verified": 59,
+    "update": {
+      "rc": 0,
+      "seconds": 322.36
+    }
+  },
+  "mathlib_cache": {
+    "rc": 0,
+    "seconds": 63.94,
+    "last_lines": " = 96%, 578 KB/s], Decompressed: 1386\rDownloaded: 8698 file(s) [attempted 8698/8908 = 97%, 1101 KB/s], Decompressed: 1386\rDownloaded: 8820 file(s) [attempted 8820/8908 = 99%, 6683 KB/s], Decompressed: 1386\rDownloaded: 8908 file(s) [attempted 8908/8908 = 100%, 6683 KB/s], Decompressed: 1386\nDecompressed 8908 file(s)\nAlready decompressed 8908 file(s)",
+    "mathlib_oleans": 8548
+  },
+  "Wiener": {
+    "rc": 0,
+    "seconds": 100.67,
+    "config": {
+      "challenge_module": "ComparatorChallenges.R05WienerQuestion",
+      "solution_module": "ComparatorChallenges.R05WienerAnswer",
+      "definition_names": [],
+      "theorem_names": [
+        "M01Import.m01_with",
+        "M01Import.m01_exists",
+        "M01Import.m01_bigO"
+      ],
+      "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+      ],
+      "enable_nanoda": true
+    },
+    "events": [
+      "Building ComparatorChallenges.R05WienerQuestion",
+      "Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, M01Import.m01_with, M01Import.m01_exists, M01Import.m01_bigO, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.R05WienerQuestion",
+      "Building ComparatorChallenges.R05WienerAnswer",
+      "Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, M01Import.m01_with, M01Import.m01_exists, M01Import.m01_bigO, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from ComparatorChallenges.R05WienerAnswer",
+      "Running nanoda kernel on solution",
+      "nanoda kernel accepts the solution",
+      "Running Lean default kernel on solution.",
+      "Lean default kernel accepts the solution",
+      "Your solution is okay!"
+    ],
+    "passed": true,
+    "original": "PrimeNumberTheoremAnd/Wiener.lean",
+    "package": "PrimeNumberTheoremAnd",
+    "headers": [
+      [
+        "def chebyWith (C : ℝ) (f : ℕ → ℂ) : Prop := ∀ n, cumsum (‖f ·‖) n ≤ C * n",
+        "def chebyWith (C : ℝ) (f : ℕ → ℂ) : Prop := ∀ n, cumsum (‖f ·‖) n ≤ C * n"
+      ],
+      [
+        "def cheby (f : ℕ → ℂ) : Prop := ∃ C, chebyWith C f",
+        "def cheby (f : ℕ → ℂ) : Prop := ∃ C, chebyWith C f"
+      ],
+      [
+        "lemma cheby.bigO (h : cheby f) : cumsum (‖f ·‖) =O[atTop] ((↑) : ℕ → ℝ)",
+        "theorem cheby.bigO (h : (∃ C : ℝ, ∀ n : ℕ, cumsum (fun k : ℕ ↦ ‖(f k : ℂ)‖) n ≤ C * n)) :\n    cumsum (‖f ·‖) =O[atTop] ((↑) : ℕ → ℝ)"
+      ]
+    ],
+    "bridge": "import PrimeNumberTheoremAnd.Wiener\nimport PrimeNumberTheoremAnd.Erdos970.Wiener\n\nset_option autoImplicit false\nopen Filter\nnamespace M01Import\ndef chebyWith (C : ℝ) (f : ℕ → ℂ) : Prop := ∀ n, cumsum (‖f ·‖) n ≤ C * n\ndef cheby (f : ℕ → ℂ) : Prop := ∃ C, chebyWith C f\nvariable {f : ℕ → ℂ}\ntheorem m01_with (C : ℝ) : chebyWith C f = Erdos970.chebyWith C f := by\n  rfl\ntheorem m01_exists : cheby f = Erdos970.cheby f := by\n  rfl\ntheorem m01_bigO (h : cheby f) : cumsum (‖f ·‖) =O[atTop] ((↑) : ℕ → ℝ) := by\n  exact _root_.cheby.bigO (f := f) h\nend M01Import\n",
+    "challenge": "import PrimeNumberTheoremAnd.Wiener\nimport PrimeNumberTheoremAnd.Erdos970.Wiener\n\nset_option autoImplicit false\nopen Filter\nnamespace M01Import\ndef chebyWith (C : ℝ) (f : ℕ → ℂ) : Prop := ∀ n, cumsum (‖f ·‖) n ≤ C * n\ndef cheby (f : ℕ → ℂ) : Prop := ∃ C, chebyWith C f\nvariable {f : ℕ → ℂ}\ntheorem m01_with (C : ℝ) : chebyWith C f = Erdos970.chebyWith C f := by\n  sorry\ntheorem m01_exists : cheby f = Erdos970.cheby f := by\n  sorry\ntheorem m01_bigO (h : cheby f) : cumsum (‖f ·‖) =O[atTop] ((↑) : ℕ → ℝ) := by\n  sorry\nend M01Import\n",
+    "axioms": "ckages/ClassFieldTheory' has local changes\nwarning: AINTLIB: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/AINTLIB' has local changes\nwarning: AbsorptionCutoff: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/AbsorptionCutoff' has local changes\nwarning: StrongPNT: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/StrongPNT' has local changes\nwarning: carleson: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/carleson' has local changes\nwarning: rellich-kondrachov: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/rellich-kondrachov' has local changes\nwarning: Zeta3Irrational: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/Zeta3Irrational' has local changes\nwarning: fixed-point-theorems: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/fixed-point-theorems' has local changes\n'M01Import.m01_with' depends on axioms: [propext, Classical.choice, Quot.sound]\n'M01Import.m01_exists' depends on axioms: [propext, Classical.choice, Quot.sound]\n'M01Import.m01_bigO' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "api": [
+      {
+        "rc": 1,
+        "seconds": 10.76,
+        "diagnostic": "romov' has local changes\nwarning: SphereEversion: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/SphereEversion' has local changes\nwarning: schoenflies-lean: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/schoenflies-lean' has local changes\nwarning: ClassFieldTheory: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/ClassFieldTheory' has local changes\nwarning: AINTLIB: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/AINTLIB' has local changes\nwarning: AbsorptionCutoff: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/AbsorptionCutoff' has local changes\nwarning: StrongPNT: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/StrongPNT' has local changes\nwarning: carleson: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/carleson' has local changes\nwarning: rellich-kondrachov: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/rellich-kondrachov' has local changes\nwarning: Zeta3Irrational: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/Zeta3Irrational' has local changes\nwarning: fixed-point-theorems: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/fixed-point-theorems' has local changes\n/content/m01-yflwbjgp/CheckW0.lean:3:8: error(lean.unknownIdentifier): Unknown identifier `cheby`",
+        "message": "'/content/m01-yflwbjgp/math/lean/.lake/packages/carleson' has local changes\nwarning: rellich-kondrachov: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/rellich-kondrachov' has local changes\nwarning: Zeta3Irrational: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/Zeta3Irrational' has local changes\nwarning: fixed-point-theorems: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/fixed-point-theorems' has local changes\n/content/m01-yflwbjgp/CheckW0.lean:3:8: error(lean.unknownIdentifier): Unknown identifier `cheby`\n",
+        "symbol": "cheby"
+      },
+      {
+        "rc": 1,
+        "seconds": 10.66,
+        "diagnostic": "v' has local changes\nwarning: SphereEversion: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/SphereEversion' has local changes\nwarning: schoenflies-lean: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/schoenflies-lean' has local changes\nwarning: ClassFieldTheory: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/ClassFieldTheory' has local changes\nwarning: AINTLIB: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/AINTLIB' has local changes\nwarning: AbsorptionCutoff: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/AbsorptionCutoff' has local changes\nwarning: StrongPNT: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/StrongPNT' has local changes\nwarning: carleson: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/carleson' has local changes\nwarning: rellich-kondrachov: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/rellich-kondrachov' has local changes\nwarning: Zeta3Irrational: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/Zeta3Irrational' has local changes\nwarning: fixed-point-theorems: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/fixed-point-theorems' has local changes\n/content/m01-yflwbjgp/CheckW1.lean:3:8: error(lean.unknownIdentifier): Unknown identifier `chebyWith`",
+        "message": "ntent/m01-yflwbjgp/math/lean/.lake/packages/carleson' has local changes\nwarning: rellich-kondrachov: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/rellich-kondrachov' has local changes\nwarning: Zeta3Irrational: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/Zeta3Irrational' has local changes\nwarning: fixed-point-theorems: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/fixed-point-theorems' has local changes\n/content/m01-yflwbjgp/CheckW1.lean:3:8: error(lean.unknownIdentifier): Unknown identifier `chebyWith`\n",
+        "symbol": "chebyWith"
+      },
+      {
+        "rc": 0,
+        "seconds": 10.61,
+        "message": "/packages/carleson' has local changes\nwarning: rellich-kondrachov: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/rellich-kondrachov' has local changes\nwarning: Zeta3Irrational: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/Zeta3Irrational' has local changes\nwarning: fixed-point-theorems: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/fixed-point-theorems' has local changes\n@cheby.bigO : ∀ {f : ℕ → ℂ},\n  (∃ C, ∀ (n : ℕ), cumsum (fun k => ‖f k‖) n ≤ C * ↑n) → (cumsum fun x => ‖f x‖) =O[Filter.atTop] Nat.cast\n",
+        "symbol": "cheby.bigO"
+      },
+      {
+        "rc": 0,
+        "seconds": 10.56,
+        "message": "ckages/StrongPNT' has local changes\nwarning: carleson: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/carleson' has local changes\nwarning: rellich-kondrachov: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/rellich-kondrachov' has local changes\nwarning: Zeta3Irrational: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/Zeta3Irrational' has local changes\nwarning: fixed-point-theorems: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/fixed-point-theorems' has local changes\nErdos970.cheby : (ℕ → ℂ) → Prop\n",
+        "symbol": "Erdos970.cheby"
+      },
+      {
+        "rc": 0,
+        "seconds": 10.71,
+        "message": "trongPNT' has local changes\nwarning: carleson: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/carleson' has local changes\nwarning: rellich-kondrachov: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/rellich-kondrachov' has local changes\nwarning: Zeta3Irrational: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/Zeta3Irrational' has local changes\nwarning: fixed-point-theorems: repository '/content/m01-yflwbjgp/math/lean/.lake/packages/fixed-point-theorems' has local changes\nErdos970.chebyWith : ℝ → (ℕ → ℂ) → Prop\n",
+        "symbol": "Erdos970.chebyWith"
+      }
+    ],
+    "tree_rechecked": true
+  },
+  "decisions": {
+    "Wiener": true
+  },
+  "tracked_source_check": true,
+  "finish": {
+    "ended": "2026-12-29T13:35:47+00:00",
+    "elapsed_s": 866.96,
+    "free_gib": 206.3
+  }
+}

@@ -1,0 +1,2387 @@
+{
+  "run": {
+    "audit_id": "M01_R04_a",
+    "agent": "sci-m01-math-astra",
+    "started": "2026-12-28T23:04:12+00:00",
+    "pins": {
+      "openai/math": "0364b3e06d1c",
+      "leanprover/comparator": "d03acab154d2",
+      "ammkrn/nanoda_lib": "7aa17cf6d5ac",
+      "Zouuup/landrun": "69e763080fda"
+    },
+    "system": "Linux",
+    "kernel": "6.6.159+",
+    "arch": "x86_64",
+    "ram_gib": 50.99,
+    "vcpu": 8,
+    "uid": 65534,
+    "free_gib": 225.7,
+    "wall_limit_s": 39000,
+    "max_map_count": 65530,
+    "glibc": "glibc.malloc.mmap_max=0:glibc.malloc.arena_max=1"
+  },
+  "plan": {
+    "id": "M01_R04_a",
+    "order": [
+      "HexBareiss",
+      "lemmata",
+      "cslib",
+      "AbsorptionCutoff",
+      "complexitylib",
+      "formal-schemes",
+      "tempered-fundamental-groups",
+      "fixed-point-theorems",
+      "StrongPNT",
+      "Zeta3Irrational",
+      "belyi",
+      "heights",
+      "rellich-kondrachov",
+      "pi1",
+      "elliptic-curves",
+      "orbicurve-cores",
+      "iut",
+      "carleson",
+      "PrimeNumberTheoremAnd",
+      "gromov",
+      "schoenflies-lean",
+      "ClassFieldTheory",
+      "oka",
+      "AINTLIB"
+    ],
+    "sources": {
+      "AINTLIB": 156,
+      "AbsorptionCutoff": 2,
+      "ClassFieldTheory": 79,
+      "HexBareiss": 1,
+      "PrimeNumberTheoremAnd": 52,
+      "SphereEversion": 0,
+      "StrongPNT": 8,
+      "Zeta3Irrational": 9,
+      "belyi": 12,
+      "carleson": 27,
+      "complexitylib": 2,
+      "cslib": 1,
+      "elliptic-curves": 19,
+      "fixed-point-theorems": 5,
+      "formal-schemes": 2,
+      "genl": 0,
+      "gromov": 60,
+      "heights": 14,
+      "iut": 26,
+      "lemmata": 21,
+      "oka": 84,
+      "orbicurve-cores": 23,
+      "pi1": 16,
+      "rellich-kondrachov": 15,
+      "schoenflies-lean": 66,
+      "tate-curves-theta": 0,
+      "tempered-fundamental-groups": 3
+    },
+    "wall": 39000,
+    "account": "0780",
+    "auto_submit": false,
+    "submitted": false,
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "tools": {
+    "lean": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413…, Release)",
+    "lake": "Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)",
+    "prebuilt": true,
+    "exporter": "076e8e57707e",
+    "comparator_build": {
+      "rc": 0,
+      "seconds": 7.8
+    },
+    "nanoda_build": {
+      "rc": 0,
+      "seconds": 18.95
+    },
+    "landrun_build": {
+      "rc": 0,
+      "seconds": 7.35
+    },
+    "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "go": "warning: both GOPATH and GOROOT are the same directory (/content/m01-w_pb5yby/go); see https://go.dev/wiki/InstallTroubleshooting\ngo version go1.26.0 linux/amd64"
+  },
+  "driver_compile": {
+    "rc": 0,
+    "seconds": 1.02
+  },
+  "controls": {
+    "positive": {
+      "rc": 0,
+      "seconds": 2.53,
+      "config": {
+        "challenge_module": "Challenge",
+        "theorem_names": [
+          "r03_test"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "solution_module": "TrueProof",
+        "enable_nanoda": true
+      },
+      "events": [
+        "Building Challenge",
+        "Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, r03_test, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge",
+        "Building TrueProof",
+        "Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, r03_test, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from TrueProof",
+        "Running nanoda kernel on solution",
+        "nanoda kernel accepts the solution",
+        "Running Lean default kernel on solution.",
+        "Lean default kernel accepts the solution",
+        "Your solution is okay!"
+      ],
+      "passed": true
+    },
+    "negative": {
+      "rc": 1,
+      "seconds": 2.12,
+      "diagnostic": "iOutParam, outParam] from Challenge\nBuilding BadProof\n[landrun:warn] 2026/12/28 23:07:46 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)\n[landrun:warn] 2026/12/28 23:07:46 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)\n[landrun:warn] 2026/12/28 23:07:46 Landlock is not available on this kernel: the sandbox is disabled entirely\n⚠ [2/3] Built BadProof (231ms)\nwarning: BadProof.lean:1:8: declaration uses `sorry`\nBuild completed successfully (3 jobs).\n[landrun:warn] 2026/12/28 23:07:46 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)\n[landrun:warn] 2026/12/28 23:07:46 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)\n[landrun:warn] 2026/12/28 23:07:46 Landlock is not available on this kernel: the sandbox is disabled entirely\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, r03_test, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from BadProof\nuncaught exception: Illegal axiom detected: 'sorryAx'",
+      "config": {
+        "challenge_module": "Challenge",
+        "theorem_names": [
+          "r03_test"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "solution_module": "BadProof",
+        "enable_nanoda": true
+      },
+      "events": [
+        "Building Challenge",
+        "Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, r03_test, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge",
+        "Building BadProof",
+        "Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, r03_test, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from BadProof",
+        "uncaught exception: Illegal axiom detected: 'sorryAx'"
+      ],
+      "passed": false
+    },
+    "caught_sorryAx": true
+  },
+  "patches": {
+    "AINTLIB": {
+      "pin": "160e446617a2",
+      "bytes": 1332380,
+      "forward": true,
+      "files": 158,
+      "lean_sources": 156,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "AbsorptionCutoff": {
+      "pin": "41c45c6d72e9",
+      "bytes": 5131,
+      "forward": true,
+      "files": 4,
+      "lean_sources": 2,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "ClassFieldTheory": {
+      "pin": "2eb22d6485af",
+      "bytes": 1319804,
+      "forward": true,
+      "files": 81,
+      "lean_sources": 79,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "HexBareiss": {
+      "pin": "fea7d537c145",
+      "bytes": 6838,
+      "forward": true,
+      "files": 1,
+      "lean_sources": 1,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "PrimeNumberTheoremAnd": {
+      "pin": "c39a751132c8",
+      "bytes": 1993197,
+      "forward": true,
+      "files": 55,
+      "lean_sources": 52,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "SphereEversion": {
+      "pin": "9c53f91e2a28",
+      "bytes": 539,
+      "forward": true,
+      "files": 2,
+      "lean_sources": 0,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "StrongPNT": {
+      "pin": "2f5835c32231",
+      "bytes": 1248207,
+      "forward": true,
+      "files": 10,
+      "lean_sources": 8,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "Zeta3Irrational": {
+      "pin": "e8785315a01c",
+      "bytes": 169130,
+      "forward": true,
+      "files": 11,
+      "lean_sources": 9,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "belyi": {
+      "pin": "9ce4d3f793d3",
+      "bytes": 18708,
+      "forward": true,
+      "files": 15,
+      "lean_sources": 12,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "carleson": {
+      "pin": "306ae5b29300",
+      "bytes": 233447,
+      "forward": true,
+      "files": 29,
+      "lean_sources": 27,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "complexitylib": {
+      "pin": "242879e6913c",
+      "bytes": 2163,
+      "forward": true,
+      "files": 3,
+      "lean_sources": 2,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "cslib": {
+      "pin": "254e30e6d429",
+      "bytes": 1136,
+      "forward": true,
+      "files": 1,
+      "lean_sources": 1,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "elliptic-curves": {
+      "pin": "bebec3fc9f26",
+      "bytes": 37979,
+      "forward": true,
+      "files": 22,
+      "lean_sources": 19,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "fixed-point-theorems": {
+      "pin": "770940ddf987",
+      "bytes": 23143,
+      "forward": true,
+      "files": 7,
+      "lean_sources": 5,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "formal-schemes": {
+      "pin": "51aa93507953",
+      "bytes": 7995,
+      "forward": true,
+      "files": 5,
+      "lean_sources": 2,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "genl": {
+      "pin": "ea2846c877d1",
+      "bytes": 6516,
+      "forward": true,
+      "files": 3,
+      "lean_sources": 0,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "gromov": {
+      "pin": "8db79f13cf21",
+      "bytes": 679242,
+      "forward": true,
+      "files": 63,
+      "lean_sources": 60,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "heights": {
+      "pin": "721496ca4c15",
+      "bytes": 22638,
+      "forward": true,
+      "files": 17,
+      "lean_sources": 14,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "iut": {
+      "pin": "d9465c111ec4",
+      "bytes": 55593,
+      "forward": true,
+      "files": 29,
+      "lean_sources": 26,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "lemmata": {
+      "pin": "a2dd430f283f",
+      "bytes": 32983,
+      "forward": true,
+      "files": 21,
+      "lean_sources": 21,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "oka": {
+      "pin": "75dcdc3faadd",
+      "bytes": 117028,
+      "forward": true,
+      "files": 87,
+      "lean_sources": 84,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "orbicurve-cores": {
+      "pin": "61616dcd77fb",
+      "bytes": 37139,
+      "forward": true,
+      "files": 26,
+      "lean_sources": 23,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "pi1": {
+      "pin": "ca7def953193",
+      "bytes": 21899,
+      "forward": true,
+      "files": 19,
+      "lean_sources": 16,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "rellich-kondrachov": {
+      "pin": "70f85d4c1bf9",
+      "bytes": 147331,
+      "forward": true,
+      "files": 15,
+      "lean_sources": 15,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "schoenflies-lean": {
+      "pin": "05a43d29cde0",
+      "bytes": 126127,
+      "forward": true,
+      "files": 68,
+      "lean_sources": 66,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "tate-curves-theta": {
+      "pin": "ca6c2279d3ce",
+      "bytes": 4905,
+      "forward": true,
+      "files": 3,
+      "lean_sources": 0,
+      "reverse": true,
+      "tracked_tree_matches": true
+    },
+    "tempered-fundamental-groups": {
+      "pin": "2006651f52b7",
+      "bytes": 11824,
+      "forward": true,
+      "files": 6,
+      "lean_sources": 3,
+      "reverse": true,
+      "tracked_tree_matches": true
+    }
+  },
+  "resolution": {
+    "pins_verified": 59,
+    "update": {
+      "rc": 0,
+      "seconds": 261.85
+    }
+  },
+  "mathlib_cache": {
+    "rc": 0,
+    "seconds": 61.51,
+    "last_lines": "8 = 96%, 297 KB/s], Decompressed: 1620\rDownloaded: 8745 file(s) [attempted 8745/8908 = 98%, 142 KB/s], Decompressed: 1620\rDownloaded: 8907 file(s) [attempted 8907/8908 = 99%, 1881 KB/s], Decompressed: 1620\rDownloaded: 8908 file(s) [attempted 8908/8908 = 100%, 1881 KB/s], Decompressed: 1620\nDecompressed 8908 file(s)\nAlready decompressed 8908 file(s)",
+    "mathlib_oleans": 8548
+  },
+  "pkg_HexBareiss": {
+    "source_count": 1,
+    "build": {
+      "rc": 0,
+      "seconds": 170.55
+    },
+    "modules": [
+      "HexBareiss.Bareiss"
+    ],
+    "roots_by_module": {
+      "HexBareiss.Bareiss": 175
+    },
+    "roots": 175,
+    "sample": [
+      "Hex.Matrix.noPivotLoopWith_add",
+      "Hex.Matrix.noPivotLoopWith.eq_2",
+      "Hex.Matrix.noPivotLoopWith_of_singular"
+    ],
+    "flagged": [],
+    "export": {
+      "rc": 0,
+      "seconds": 8.0
+    },
+    "export_bytes": 16834127,
+    "lean": {
+      "rc": 0,
+      "seconds": 6.54
+    },
+    "closure": 3759,
+    "nanoda": {
+      "rc": 0,
+      "seconds": 0.97
+    },
+    "nanoda_message": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\nChecked 3759 declarations with no errors",
+    "passed": true,
+    "tree_rechecked": true,
+    "package": "HexBareiss",
+    "paths": [
+      "HexBareiss/Bareiss.lean"
+    ]
+  },
+  "pkg_lemmata": {
+    "source_count": 21,
+    "build": {
+      "rc": 0,
+      "seconds": 58.28
+    },
+    "modules": [
+      "Lemmata.FockCircuits.CrossingCircuit",
+      "Lemmata.FockCircuits.Duality",
+      "Lemmata.FockCircuits.EnergyProjection",
+      "Lemmata.FockCircuits.ExteriorMatching",
+      "Lemmata.FockCircuits.FiniteIdentity",
+      "Lemmata.FockCircuits.Kernel",
+      "Lemmata.FockCircuits.KernelCoevaluation",
+      "Lemmata.FockCircuits.KernelOperators",
+      "Lemmata.FockCircuits.KernelRectangle",
+      "Lemmata.FockCircuits.KernelScaling",
+      "Lemmata.FockCircuits.LaurentExterior",
+      "Lemmata.FockCircuits.MarkedIdentity",
+      "Lemmata.FockCircuits.MatchingResidue",
+      "Lemmata.FockCircuits.Matrix.CircuitBuilders",
+      "Lemmata.FockCircuits.NormalSymbol",
+      "Lemmata.FockCircuits.PascalShears",
+      "Lemmata.FockCircuits.Shear",
+      "Lemmata.FockCircuits.SignedKernel",
+      "Lemmata.FockCircuits.SparseCircuit",
+      "Lemmata.FockCircuits.StateIdentity",
+      "Lemmata.FockCircuits.Wick"
+    ],
+    "roots_by_module": {
+      "Lemmata.FockCircuits.CrossingCircuit": 34,
+      "Lemmata.FockCircuits.Duality": 33,
+      "Lemmata.FockCircuits.EnergyProjection": 13,
+      "Lemmata.FockCircuits.ExteriorMatching": 24,
+      "Lemmata.FockCircuits.FiniteIdentity": 95,
+      "Lemmata.FockCircuits.Kernel": 33,
+      "Lemmata.FockCircuits.KernelCoevaluation": 26,
+      "Lemmata.FockCircuits.KernelOperators": 27,
+      "Lemmata.FockCircuits.KernelRectangle": 20,
+      "Lemmata.FockCircuits.KernelScaling": 48,
+      "Lemmata.FockCircuits.LaurentExterior": 58,
+      "Lemmata.FockCircuits.MarkedIdentity": 9,
+      "Lemmata.FockCircuits.MatchingResidue": 42,
+      "Lemmata.FockCircuits.Matrix.CircuitBuilders": 44,
+      "Lemmata.FockCircuits.NormalSymbol": 22,
+      "Lemmata.FockCircuits.PascalShears": 37,
+      "Lemmata.FockCircuits.Shear": 11,
+      "Lemmata.FockCircuits.SignedKernel": 129,
+      "Lemmata.FockCircuits.SparseCircuit": 28,
+      "Lemmata.FockCircuits.StateIdentity": 4,
+      "Lemmata.FockCircuits.Wick": 12
+    },
+    "roots": 749,
+    "sample": [
+      "Lemmata.FockCircuits.CrossingCircuit.cutoffEmbedding_energy",
+      "Lemmata.FockCircuits.FiniteIdentity.diagonal.eq_1",
+      "Lemmata.FockCircuits.CrossingCircuit.size_compile"
+    ],
+    "flagged": [],
+    "export": {
+      "rc": 0,
+      "seconds": 15.12
+    },
+    "export_bytes": 114377670,
+    "lean": {
+      "rc": 0,
+      "seconds": 55.77
+    },
+    "closure": 18789,
+    "nanoda": {
+      "rc": 0,
+      "seconds": 13.37
+    },
+    "nanoda_message": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\nChecked 18789 declarations with no errors",
+    "passed": true,
+    "tree_rechecked": true,
+    "package": "lemmata",
+    "paths": [
+      "lean/Lemmata/FockCircuits/CrossingCircuit.lean",
+      "lean/Lemmata/FockCircuits/Duality.lean",
+      "lean/Lemmata/FockCircuits/EnergyProjection.lean",
+      "lean/Lemmata/FockCircuits/ExteriorMatching.lean",
+      "lean/Lemmata/FockCircuits/FiniteIdentity.lean",
+      "lean/Lemmata/FockCircuits/Kernel.lean",
+      "lean/Lemmata/FockCircuits/KernelCoevaluation.lean",
+      "lean/Lemmata/FockCircuits/KernelOperators.lean",
+      "lean/Lemmata/FockCircuits/KernelRectangle.lean",
+      "lean/Lemmata/FockCircuits/KernelScaling.lean",
+      "lean/Lemmata/FockCircuits/LaurentExterior.lean",
+      "lean/Lemmata/FockCircuits/MarkedIdentity.lean",
+      "lean/Lemmata/FockCircuits/MatchingResidue.lean",
+      "lean/Lemmata/FockCircuits/Matrix/CircuitBuilders.lean",
+      "lean/Lemmata/FockCircuits/NormalSymbol.lean",
+      "lean/Lemmata/FockCircuits/PascalShears.lean",
+      "lean/Lemmata/FockCircuits/Shear.lean",
+      "lean/Lemmata/FockCircuits/SignedKernel.lean",
+      "lean/Lemmata/FockCircuits/SparseCircuit.lean",
+      "lean/Lemmata/FockCircuits/StateIdentity.lean",
+      "lean/Lemmata/FockCircuits/Wick.lean"
+    ]
+  },
+  "pkg_cslib": {
+    "source_count": 1,
+    "build": {
+      "rc": 0,
+      "seconds": 12.82
+    },
+    "modules": [
+      "Cslib.Computability.Machines.Turing.MultiTape.Nondeterministic"
+    ],
+    "roots_by_module": {
+      "Cslib.Computability.Machines.Turing.MultiTape.Nondeterministic": 47
+    },
+    "roots": 47,
+    "sample": [
+      "Turing.MultiTapeNTM.ComputationPath.mk.sizeOf_spec",
+      "Turing.MultiTapeNTM.ComputationPath.casesOn",
+      "Turing.MultiTapeNTM.mk.sizeOf_spec"
+    ],
+    "flagged": [],
+    "export": {
+      "rc": 0,
+      "seconds": 12.17
+    },
+    "export_bytes": 15013681,
+    "lean": {
+      "rc": 0,
+      "seconds": 8.51
+    },
+    "closure": 4053,
+    "nanoda": {
+      "rc": 0,
+      "seconds": 0.93
+    },
+    "nanoda_message": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\nChecked 4053 declarations with no errors",
+    "passed": true,
+    "tree_rechecked": true,
+    "package": "cslib",
+    "paths": [
+      "Cslib/Computability/Machines/Turing/MultiTape/Nondeterministic.lean"
+    ]
+  },
+  "pkg_AbsorptionCutoff": {
+    "source_count": 2,
+    "build": {
+      "rc": 0,
+      "seconds": 60.94
+    },
+    "modules": [
+      "AbsorptionCutoff.Supercritical.Renewal",
+      "AbsorptionCutoff.Supercritical.RenewalApprox"
+    ],
+    "roots_by_module": {
+      "AbsorptionCutoff.Supercritical.Renewal": 88,
+      "AbsorptionCutoff.Supercritical.RenewalApprox": 33
+    },
+    "roots": 121,
+    "sample": [
+      "AbsorptionCutoff.Renewal.convPow.match_1",
+      "AbsorptionCutoff.Renewal.driNorm_ofReal_inv_one_add_sq_ne_top",
+      "AbsorptionCutoff.Renewal.convPow_add"
+    ],
+    "flagged": [],
+    "export": {
+      "rc": 0,
+      "seconds": 33.69
+    },
+    "export_bytes": 361268019,
+    "lean": {
+      "rc": 0,
+      "seconds": 166.33
+    },
+    "closure": 52753,
+    "nanoda": {
+      "rc": 0,
+      "seconds": 37.34
+    },
+    "nanoda_message": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\nChecked 52753 declarations with no errors",
+    "passed": true,
+    "tree_rechecked": true,
+    "package": "AbsorptionCutoff",
+    "paths": [
+      "AbsorptionCutoff/Supercritical/Renewal.lean",
+      "AbsorptionCutoff/Supercritical/RenewalApprox.lean"
+    ]
+  },
+  "pkg_complexitylib": {
+    "source_count": 2,
+    "build": {
+      "rc": 0,
+      "seconds": 11.76
+    },
+    "modules": [
+      "Complexity.Computability.Circuit.Bird",
+      "Complexity.Computability.Machines.Turing.MultiTape.Internal.BinaryCounter"
+    ],
+    "roots_by_module": {
+      "Complexity.Computability.Circuit.Bird": 5,
+      "Complexity.Computability.Machines.Turing.MultiTape.Internal.BinaryCounter": 8
+    },
+    "roots": 13,
+    "sample": [
+      "Cslib.Circuits.Bird.iterate_array_spec",
+      "Cslib.Circuits.Bird.sumFrom_fin_tail",
+      "Cslib.Circuits.Bird.sumFrom_eq_sum_Ico"
+    ],
+    "flagged": [],
+    "export": {
+      "rc": 0,
+      "seconds": 12.32
+    },
+    "export_bytes": 40192491,
+    "lean": {
+      "rc": 0,
+      "seconds": 14.47
+    },
+    "closure": 9835,
+    "nanoda": {
+      "rc": 0,
+      "seconds": 2.18
+    },
+    "nanoda_message": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\nChecked 9835 declarations with no errors",
+    "passed": true,
+    "tree_rechecked": true,
+    "package": "complexitylib",
+    "paths": [
+      "Complexity/Computability/Circuit/Bird.lean",
+      "Complexity/Computability/Machines/Turing/MultiTape/Internal/BinaryCounter.lean"
+    ]
+  },
+  "pkg_formal_schemes": {
+    "source_count": 2,
+    "build": {
+      "rc": 0,
+      "seconds": 16.08
+    },
+    "modules": [
+      "FormalSchemes.AdicCompletionLimit",
+      "FormalSchemes.FormalSpectrum"
+    ],
+    "roots_by_module": {
+      "FormalSchemes.AdicCompletionLimit": 34,
+      "FormalSchemes.FormalSpectrum": 30
+    },
+    "roots": 64,
+    "sample": [
+      "AdicCompletion.factorPow_towerProj",
+      "AdicCompletion.factorPow_comp_evalₐ",
+      "AdicCompletion.adicCompletionToTower"
+    ],
+    "flagged": [],
+    "export": {
+      "rc": 0,
+      "seconds": 15.08
+    },
+    "export_bytes": 75213757,
+    "lean": {
+      "rc": 0,
+      "seconds": 42.04
+    },
+    "closure": 15823,
+    "nanoda": {
+      "rc": 0,
+      "seconds": 8.65
+    },
+    "nanoda_message": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\nChecked 15823 declarations with no errors",
+    "passed": true,
+    "tree_rechecked": true,
+    "package": "formal-schemes",
+    "paths": [
+      "FormalSchemes/AdicCompletionLimit.lean",
+      "FormalSchemes/FormalSpectrum.lean"
+    ]
+  },
+  "pkg_tempered_fundamental_groups": {
+    "source_count": 3,
+    "build": {
+      "rc": 0,
+      "seconds": 43.34
+    },
+    "modules": [
+      "TemperedFundamentalGroups.Models.Projective",
+      "TemperedFundamentalGroups.Models.Specialization",
+      "TemperedFundamentalGroups.SemistableReduction.NodeNormal"
+    ],
+    "roots_by_module": {
+      "TemperedFundamentalGroups.Models.Projective": 30,
+      "TemperedFundamentalGroups.Models.Specialization": 33,
+      "TemperedFundamentalGroups.SemistableReduction.NodeNormal": 23
+    },
+    "roots": 86,
+    "sample": [
+      "TemperedFundamentalGroups.isHomogeneous_fin_one",
+      "TemperedFundamentalGroups.ModelCode.mk.injEq",
+      "TemperedFundamentalGroups.instIsProperToSpec"
+    ],
+    "flagged": [],
+    "export": {
+      "rc": 0,
+      "seconds": 37.02
+    },
+    "export_bytes": 332696371,
+    "lean": {
+      "rc": 0,
+      "seconds": 235.17
+    },
+    "closure": 41344,
+    "nanoda": {
+      "rc": 0,
+      "seconds": 61.15
+    },
+    "nanoda_message": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\nChecked 41344 declarations with no errors",
+    "passed": true,
+    "tree_rechecked": true,
+    "package": "tempered-fundamental-groups",
+    "paths": [
+      "TemperedFundamentalGroups/Models/Projective.lean",
+      "TemperedFundamentalGroups/Models/Specialization.lean",
+      "TemperedFundamentalGroups/SemistableReduction/NodeNormal.lean"
+    ]
+  },
+  "pkg_fixed_point_theorems": {
+    "source_count": 5,
+    "build": {
+      "rc": 0,
+      "seconds": 52.99
+    },
+    "modules": [
+      "FixedPointTheorems.apply_cubical_sperner",
+      "FixedPointTheorems.brouwer",
+      "FixedPointTheorems.convex_homeos",
+      "FixedPointTheorems.cubical_sperner",
+      "FixedPointTheorems.cubical_sperner_prep"
+    ],
+    "roots_by_module": {
+      "FixedPointTheorems.apply_cubical_sperner": 12,
+      "FixedPointTheorems.brouwer": 3,
+      "FixedPointTheorems.convex_homeos": 4,
+      "FixedPointTheorems.cubical_sperner": 20,
+      "FixedPointTheorems.cubical_sperner_prep": 76
+    },
+    "roots": 115,
+    "sample": [
+      "unit_cube",
+      "fixed_point_unit_cube",
+      "reduced_label_props_3"
+    ],
+    "flagged": [],
+    "export": {
+      "rc": 0,
+      "seconds": 27.64
+    },
+    "export_bytes": 145179605,
+    "lean": {
+      "rc": 0,
+      "seconds": 59.47
+    },
+    "closure": 28376,
+    "nanoda": {
+      "rc": 0,
+      "seconds": 10.61
+    },
+    "nanoda_message": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\nChecked 28376 declarations with no errors",
+    "passed": true,
+    "tree_rechecked": true,
+    "package": "fixed-point-theorems",
+    "paths": [
+      "FixedPointTheorems/apply_cubical_sperner.lean",
+      "FixedPointTheorems/brouwer.lean",
+      "FixedPointTheorems/convex_homeos.lean",
+      "FixedPointTheorems/cubical_sperner.lean",
+      "FixedPointTheorems/cubical_sperner_prep.lean"
+    ]
+  },
+  "pkg_StrongPNT": {
+    "source_count": 8,
+    "build": {
+      "rc": 0,
+      "seconds": 234.57
+    },
+    "modules": [
+      "StrongPNT.Erdos970",
+      "StrongPNT.Erdos970.PNT1_ComplexAnalysis",
+      "StrongPNT.Erdos970.PNT2_LogDerivative",
+      "StrongPNT.Erdos970.PNT3_RiemannZeta",
+      "StrongPNT.Erdos970.PNT4_ZeroFreeRegion",
+      "StrongPNT.Erdos970.PNT5_Strong",
+      "StrongPNT.Erdos970.Z0",
+      "StrongPNT.Erdos970.ZetaZeroFree"
+    ],
+    "roots_by_module": {
+      "StrongPNT.Erdos970": 0,
+      "StrongPNT.Erdos970.PNT1_ComplexAnalysis": 344,
+      "StrongPNT.Erdos970.PNT2_LogDerivative": 209,
+      "StrongPNT.Erdos970.PNT3_RiemannZeta": 249,
+      "StrongPNT.Erdos970.PNT4_ZeroFreeRegion": 276,
+      "StrongPNT.Erdos970.PNT5_Strong": 95,
+      "StrongPNT.Erdos970.Z0": 2,
+      "StrongPNT.Erdos970.ZetaZeroFree": 7
+    },
+    "roots": 1182,
+    "sample": [
+      "Erdos970.vertical_line_in_segment",
+      "Erdos970.abs_horizontal_diff_eq_abs_real",
+      "Erdos970.real_between_as_convex_combination"
+    ],
+    "flagged": [],
+    "export": {
+      "rc": 0,
+      "seconds": 53.1
+    },
+    "export_bytes": 492497940,
+    "lean": {
+      "rc": 0,
+      "seconds": 286.66
+    },
+    "closure": 66529,
+    "nanoda": {
+      "rc": 0,
+      "seconds": 76.63
+    },
+    "nanoda_message": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\nChecked 66529 declarations with no errors",
+    "passed": true,
+    "tree_rechecked": true,
+    "package": "StrongPNT",
+    "paths": [
+      "StrongPNT/Erdos970.lean",
+      "StrongPNT/Erdos970/PNT1_ComplexAnalysis.lean",
+      "StrongPNT/Erdos970/PNT2_LogDerivative.lean",
+      "StrongPNT/Erdos970/PNT3_RiemannZeta.lean",
+      "StrongPNT/Erdos970/PNT4_ZeroFreeRegion.lean",
+      "StrongPNT/Erdos970/PNT5_Strong.lean",
+      "StrongPNT/Erdos970/Z0.lean",
+      "StrongPNT/Erdos970/ZetaZeroFree.lean"
+    ]
+  },
+  "pkg_Zeta3Irrational": {
+    "source_count": 9,
+    "build": {
+      "rc": 0,
+      "seconds": 81.45
+    },
+    "modules": [
+      "Zeta3Irrational",
+      "Zeta3Irrational.Basic",
+      "Zeta3Irrational.Bound",
+      "Zeta3Irrational.Equality",
+      "Zeta3Irrational.Integral",
+      "Zeta3Irrational.LegendrePoly",
+      "Zeta3Irrational.LinearForm",
+      "Zeta3Irrational.PrimeCounting",
+      "Zeta3Irrational.d"
+    ],
+    "roots_by_module": {
+      "Zeta3Irrational": 0,
+      "Zeta3Irrational.Basic": 34,
+      "Zeta3Irrational.Bound": 7,
+      "Zeta3Irrational.Equality": 2,
+      "Zeta3Irrational.Integral": 40,
+      "Zeta3Irrational.LegendrePoly": 18,
+      "Zeta3Irrational.LinearForm": 13,
+      "Zeta3Irrational.PrimeCounting": 2,
+      "Zeta3Irrational.d": 25
+    },
+    "roots": 141,
+    "sample": [
+      "integrableOn_JJ1",
+      "eq1_integrableOn_aux1",
+      "fun_eq_aux"
+    ],
+    "flagged": [],
+    "export": {
+      "rc": 0,
+      "seconds": 57.02
+    },
+    "export_bytes": 562842398,
+    "lean": {
+      "rc": 0,
+      "seconds": 323.28
+    },
+    "closure": 74387,
+    "nanoda": {
+      "rc": 0,
+      "seconds": 98.28
+    },
+    "nanoda_message": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\nChecked 74387 declarations with no errors",
+    "passed": true,
+    "tree_rechecked": true,
+    "package": "Zeta3Irrational",
+    "paths": [
+      "Zeta3Irrational.lean",
+      "Zeta3Irrational/Basic.lean",
+      "Zeta3Irrational/Bound.lean",
+      "Zeta3Irrational/Equality.lean",
+      "Zeta3Irrational/Integral.lean",
+      "Zeta3Irrational/LegendrePoly.lean",
+      "Zeta3Irrational/LinearForm.lean",
+      "Zeta3Irrational/PrimeCounting.lean",
+      "Zeta3Irrational/d.lean"
+    ]
+  },
+  "pkg_belyi": {
+    "source_count": 12,
+    "build": {
+      "rc": 0,
+      "seconds": 166.22
+    },
+    "modules": [
+      "Belyi.Converse.ConstantFamily",
+      "Belyi.Converse.HomDescent",
+      "Belyi.Converse.IsoDescent",
+      "Belyi.Converse.Points",
+      "Belyi.Converse.Spread",
+      "Belyi.Curve.Descent",
+      "Belyi.CurveField.KummerStep",
+      "Belyi.CurveField.Point",
+      "Belyi.P1.BaseChange",
+      "Belyi.P1.BaseChangeIso",
+      "Belyi.P1.PointsBaseChange",
+      "Belyi.P1.PolynomialMap"
+    ],
+    "roots_by_module": {
+      "Belyi.Converse.ConstantFamily": 8,
+      "Belyi.Converse.HomDescent": 18,
+      "Belyi.Converse.IsoDescent": 4,
+      "Belyi.Converse.Points": 8,
+      "Belyi.Converse.Spread": 8,
+      "Belyi.Curve.Descent": 3,
+      "Belyi.CurveField.KummerStep": 15,
+      "Belyi.CurveField.Point": 39,
+      "Belyi.P1.BaseChange": 13,
+      "Belyi.P1.BaseChangeIso": 21,
+      "Belyi.P1.PointsBaseChange": 19,
+      "Belyi.P1.PolynomialMap": 39
+    },
+    "roots": 195,
+    "sample": [
+      "Belyi.Converse.isBaseChangeAlong_map",
+      "Belyi.Converse.tensorRightAlgebra",
+      "Belyi.Converse.finite_tensorRight"
+    ],
+    "flagged": [],
+    "export": {
+      "rc": 0,
+      "seconds": 69.22
+    },
+    "export_bytes": 700468011,
+    "lean": {
+      "rc": 0,
+      "seconds": 560.75
+    },
+    "closure": 79369,
+    "nanoda": {
+      "rc": 0,
+      "seconds": 172.07
+    },
+    "nanoda_message": "axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\nChecked 79369 declarations with no errors",
+    "passed": true,
+    "tree_rechecked": true,
+    "package": "belyi",
+    "paths": [
+      "Belyi/Converse/ConstantFamily.lean",
+      "Belyi/Converse/HomDescent.lean",
+      "Belyi/Converse/IsoDescent.lean",
+      "Belyi/Converse/Points.lean",
+      "Belyi/Converse/Spread.lean",
+      "Belyi/Curve/Descent.lean",
+      "Belyi/CurveField/KummerStep.lean",
+      "Belyi/CurveField/Point.lean",
+      "Belyi/P1/BaseChange.lean",
+      "Belyi/P1/BaseChangeIso.lean",
+      "Belyi/P1/PointsBaseChange.lean",
+      "Belyi/P1/PolynomialMap.lean"
+    ]
+  },
+  "pkg_heights": {
+    "source_count": 14,
+    "build": {
+      "rc": 0,
+      "seconds": 175.24
+    },
+    "modules": [
+      "Heights.Absolute.Extension",
+      "Heights.Curve.Integrality",
+      "Heights.Different.NumberField",
+      "Heights.Different.SerreBound",
+      "Heights.Different.SerreCore",
+      "Heights.IdealFactorization",
+      "Heights.LatticePointMapTopology",
+      "Heights.ModularJ",
+      "Heights.PeriodPairScaling",
+      "Heights.VariableChangeAnalytic",
+      "Heights.WeierstrassFiniteAnalytic",
+      "Heights.WeierstrassInfinityAnalytic",
+      "Heights.WeierstrassPrincipalPart",
+      "Heights.WeierstrassSurjectivity"
+    ],
+    "roots_by_module": {
+      "Heights.Absolute.Extension": 19,
+      "Heights.Curve.Integrality": 31,
+      "Heights.Different.NumberField": 24,
+      "Heights.Different.SerreBound": 5,
+      "Heights.Different.SerreCore": 14,
+      "Heights.IdealFactorization": 47,
+      "Heights.LatticePointMapTopology": 9,
+      "Heights.ModularJ": 20,
+      "Heights.PeriodPairScaling": 10,
+      "Heights.VariableChangeAnalytic": 11,
+      "Heights.WeierstrassFiniteAnalytic": 61,
+      "Heights.WeierstrassInfinityAnalytic": 62,
+      "Heights.WeierstrassPrincipalPart": 9,
+      "Heights.WeierstrassSurjectivity": 6
+    },
+    "roots": 328,
+    "sample": [
+      "Heights.Absolute.logHeight_comp_ringEquiv",
+      "Heights.Absolute.infPart_algebraMap",
+      "Heights.Absolute.finPart"
+    ],
+    "flagged": [],
+    "export": {
+      "rc": 0,
+      "seconds": 89.24
+    },
+    "export_bytes": 786651286,
+    "lean": {
+      "rc": 0,
+      "seconds": 513.52
+    },
+    "closure": 90244,
+    "nanoda": {
+      "rc": 0,
+      "seconds": 183.85
+    },
+    "nanoda_message": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\nChecked 90244 declarations with no errors",
+    "passed": true,
+    "tree_rechecked": true,
+    "package": "heights",
+    "paths": [
+      "Heights/Absolute/Extension.lean",
+      "Heights/Curve/Integrality.lean",
+      "Heights/Different/NumberField.lean",
+      "Heights/Different/SerreBound.lean",
+      "Heights/Different/SerreCore.lean",
+      "Heights/IdealFactorization.lean",
+      "Heights/LatticePointMapTopology.lean",
+      "Heights/ModularJ.lean",
+      "Heights/PeriodPairScaling.lean",
+      "Heights/VariableChangeAnalytic.lean",
+      "Heights/WeierstrassFiniteAnalytic.lean",
+      "Heights/WeierstrassInfinityAnalytic.lean",
+      "Heights/WeierstrassPrincipalPart.lean",
+      "Heights/WeierstrassSurjectivity.lean"
+    ]
+  },
+  "pkg_rellich_kondrachov": {
+    "source_count": 15,
+    "build": {
+      "rc": 0,
+      "seconds": 73.7
+    },
+    "modules": [
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.H1",
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Approximation",
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.ArzelaAscoli",
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Compactness",
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.FrechetKolmogorov",
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Kernels",
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Smoothing",
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Transfer",
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.TranslationIntegral",
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.Rellich",
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.Translation",
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.TranslationEstimate",
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.TranslationEstimateH1",
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.TranslationEstimateL2",
+      "RellichKondrachov.MeasureTheory.Function.LpSpace.Restrict"
+    ],
+    "roots_by_module": {
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.H1": 27,
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Approximation": 19,
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.ArzelaAscoli": 7,
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Compactness": 11,
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.FrechetKolmogorov": 8,
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Kernels": 4,
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Smoothing": 26,
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.Transfer": 7,
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.L2Compactness.TranslationIntegral": 6,
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.Rellich": 13,
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.Translation": 15,
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.TranslationEstimate": 12,
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.TranslationEstimateH1": 10,
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.TranslationEstimateL2": 7,
+      "RellichKondrachov.MeasureTheory.Function.LpSpace.Restrict": 9
+    },
+    "roots": 181,
+    "sample": [
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.grad.eq_1",
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.graph",
+      "RellichKondrachov.Analysis.FunctionalSpaces.Sobolev.Euclidean.tsupport_grad_subset"
+    ],
+    "flagged": [],
+    "export": {
+      "rc": 0,
+      "seconds": 40.61
+    },
+    "export_bytes": 292349502,
+    "lean": {
+      "rc": 0,
+      "seconds": 143.31
+    },
+    "closure": 45920,
+    "nanoda": {
+      "rc": 0,
+      "seconds": 37.73
+    },
+    "nanoda_message": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\nChecked 45920 declarations with no errors",
+    "passed": true,
+    "tree_rechecked": true,
+    "package": "rellich-kondrachov",
+    "paths": [
+      "RellichKondrachov/Analysis/FunctionalSpaces/Sobolev/Euclidean/H1.lean",
+      "RellichKondrachov/Analysis/FunctionalSpaces/Sobolev/Euclidean/L2Compactness/Approximation.lean",
+      "RellichKondrachov/Analysis/FunctionalSpaces/Sobolev/Euclidean/L2Compactness/ArzelaAscoli.lean",
+      "RellichKondrachov/Analysis/FunctionalSpaces/Sobolev/Euclidean/L2Compactness/Compactness.lean",
+      "RellichKondrachov/Analysis/FunctionalSpaces/Sobolev/Euclidean/L2Compactness/FrechetKolmogorov.lean",
+      "RellichKondrachov/Analysis/FunctionalSpaces/Sobolev/Euclidean/L2Compactness/Kernels.lean",
+      "RellichKondrachov/Analysis/FunctionalSpaces/Sobolev/Euclidean/L2Compactness/Smoothing.lean",
+      "RellichKondrachov/Analysis/FunctionalSpaces/Sobolev/Euclidean/L2Compactness/Transfer.lean",
+      "RellichKondrachov/Analysis/FunctionalSpaces/Sobolev/Euclidean/L2Compactness/TranslationIntegral.lean",
+      "RellichKondrachov/Analysis/FunctionalSpaces/Sobolev/Euclidean/Rellich.lean",
+      "RellichKondrachov/Analysis/FunctionalSpaces/Sobolev/Euclidean/Translation.lean",
+      "RellichKondrachov/Analysis/FunctionalSpaces/Sobolev/Euclidean/TranslationEstimate.lean",
+      "RellichKondrachov/Analysis/FunctionalSpaces/Sobolev/Euclidean/TranslationEstimateH1.lean",
+      "RellichKondrachov/Analysis/FunctionalSpaces/Sobolev/Euclidean/TranslationEstimateL2.lean",
+      "RellichKondrachov/MeasureTheory/Function/LpSpace/Restrict.lean"
+    ]
+  },
+  "pkg_pi1": {
+    "source_count": 16,
+    "build": {
+      "rc": 0,
+      "seconds": 380.16
+    },
+    "modules": [
+      "Pi1.FundamentalGroup.Galois",
+      "Pi1.Mathlib.RingTheory.Geometric",
+      "Pi1.Mathlib.RingTheory.TensorProduct.Basic",
+      "Pi1.Orbicurve.BaseChange",
+      "Pi1.Orbicurve.CoreCriterion",
+      "Pi1.Orbicurve.Descent",
+      "Pi1.Orbicurve.EllipticSubfield",
+      "Pi1.Orbicurve.Embed",
+      "Pi1.Orbicurve.HemiTY",
+      "Pi1.Orbicurve.Lefschetz",
+      "Pi1.Orbicurve.Morphisms",
+      "Pi1.Orbicurve.Pullback",
+      "Pi1.Orbicurve.SubfieldGalois",
+      "Pi1.Orbicurve.ValuationInertia",
+      "Pi1.RingTheory.FiniteEtale.Basic",
+      "Pi1.RingTheory.UnramifiedValuation"
+    ],
+    "roots_by_module": {
+      "Pi1.FundamentalGroup.Galois": 75,
+      "Pi1.Mathlib.RingTheory.Geometric": 25,
+      "Pi1.Mathlib.RingTheory.TensorProduct.Basic": 5,
+      "Pi1.Orbicurve.BaseChange": 44,
+      "Pi1.Orbicurve.CoreCriterion": 21,
+      "Pi1.Orbicurve.Descent": 5,
+      "Pi1.Orbicurve.EllipticSubfield": 36,
+      "Pi1.Orbicurve.Embed": 6,
+      "Pi1.Orbicurve.HemiTY": 13,
+      "Pi1.Orbicurve.Lefschetz": 60,
+      "Pi1.Orbicurve.Morphisms": 26,
+      "Pi1.Orbicurve.Pullback": 12,
+      "Pi1.Orbicurve.SubfieldGalois": 15,
+      "Pi1.Orbicurve.ValuationInertia": 33,
+      "Pi1.RingTheory.FiniteEtale.Basic": 13,
+      "Pi1.RingTheory.UnramifiedValuation": 1
+    },
+    "roots": 390,
+    "sample": [
+      "AlgebraicGeometry.FiniteEtale.instReflectsIsomorphismsPullbackOfNonemptyOfConnectedSpaceCarrierCarrierCommRingCat",
+      "AlgebraicGeometry.Scheme.connectedComponents",
+      "AlgebraicGeometry.FiniteEtale.instEtaleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensTopOfEtaleOfIsAffineHomOverSchemeSpecOfInferInstanceOverClass"
+    ],
+    "flagged": [],
+    "export": {
+      "rc": 0,
+      "seconds": 61.02
+    },
+    "export_bytes": 676682348,
+    "lean": {
+      "rc": 0,
+      "seconds": 616.12
+    },
+    "closure": 66061,
+    "nanoda": {
+      "rc": 0,
+      "seconds": 185.99
+    },
+    "nanoda_message": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\nChecked 66061 declarations with no errors",
+    "passed": true,
+    "tree_rechecked": true,
+    "package": "pi1",
+    "paths": [
+      "Pi1/FundamentalGroup/Galois.lean",
+      "Pi1/Mathlib/RingTheory/Geometric.lean",
+      "Pi1/Mathlib/RingTheory/TensorProduct/Basic.lean",
+      "Pi1/Orbicurve/BaseChange.lean",
+      "Pi1/Orbicurve/CoreCriterion.lean",
+      "Pi1/Orbicurve/Descent.lean",
+      "Pi1/Orbicurve/EllipticSubfield.lean",
+      "Pi1/Orbicurve/Embed.lean",
+      "Pi1/Orbicurve/HemiTY.lean",
+      "Pi1/Orbicurve/Lefschetz.lean",
+      "Pi1/Orbicurve/Morphisms.lean",
+      "Pi1/Orbicurve/Pullback.lean",
+      "Pi1/Orbicurve/SubfieldGalois.lean",
+      "Pi1/Orbicurve/ValuationInertia.lean",
+      "Pi1/RingTheory/FiniteEtale/Basic.lean",
+      "Pi1/RingTheory/UnramifiedValuation.lean"
+    ]
+  },
+  "pkg_elliptic_curves": {
+    "source_count": 19,
+    "build": {
+      "rc": 0,
+      "seconds": 314.51
+    },
+    "modules": [
+      "EllipticCurves.FormalGroup.DividedDiffDiagonal",
+      "EllipticCurves.FormalGroup.InvariantDifferentialInvariance",
+      "EllipticCurves.FormalGroup.LogAdditivity",
+      "EllipticCurves.FormalGroup.Logarithm",
+      "EllipticCurves.FormalGroup.MvPowerSeriesCurry",
+      "EllipticCurves.FormalGroup.MvPowerSeriesPderiv",
+      "EllipticCurves.FormalGroup.VietaDifferential",
+      "EllipticCurves.FunctionField.CoordinateRingBaseChange",
+      "EllipticCurves.FunctionField.CoordinateRingNormalAlgClosed",
+      "EllipticCurves.FunctionField.FunctionFieldGaloisDescent",
+      "EllipticCurves.FunctionField.LocalRingNormal",
+      "EllipticCurves.FunctionField.PlaceDegreeComparison",
+      "EllipticCurves.FunctionField.PlaceOrder",
+      "EllipticCurves.FunctionField.ProjectiveDivisor",
+      "EllipticCurves.Reduction.FormalGroupTangent",
+      "EllipticCurves.TateModule.Continuity",
+      "EllipticCurves.Torsion.NormEDSHomogeneous",
+      "EllipticCurves.Torsion.TwoTorsionSplittingField",
+      "EllipticCurves.Torsion.WardR1"
+    ],
+    "roots_by_module": {
+      "EllipticCurves.FormalGroup.DividedDiffDiagonal": 2,
+      "EllipticCurves.FormalGroup.InvariantDifferentialInvariance": 3,
+      "EllipticCurves.FormalGroup.LogAdditivity": 18,
+      "EllipticCurves.FormalGroup.Logarithm": 20,
+      "EllipticCurves.FormalGroup.MvPowerSeriesCurry": 17,
+      "EllipticCurves.FormalGroup.MvPowerSeriesPderiv": 20,
+      "EllipticCurves.FormalGroup.VietaDifferential": 12,
+      "EllipticCurves.FunctionField.CoordinateRingBaseChange": 8,
+      "EllipticCurves.FunctionField.CoordinateRingNormalAlgClosed": 3,
+      "EllipticCurves.FunctionField.FunctionFieldGaloisDescent": 12,
+      "EllipticCurves.FunctionField.LocalRingNormal": 3,
+      "EllipticCurves.FunctionField.PlaceDegreeComparison": 8,
+      "EllipticCurves.FunctionField.PlaceOrder": 7,
+      "EllipticCurves.FunctionField.ProjectiveDivisor": 51,
+      "EllipticCurves.Reduction.FormalGroupTangent": 8,
+      "EllipticCurves.TateModule.Continuity": 21,
+      "EllipticCurves.Torsion.NormEDSHomogeneous": 18,
+      "EllipticCurves.Torsion.TwoTorsionSplittingField": 6,
+      "EllipticCurves.Torsion.WardR1": 19
+    },
+    "roots": 256,
+    "sample": [
+      "PowerSeries.diag_mem",
+      "PowerSeries.adicEvalMv_dividedDiff_diagonal",
+      "WeierstrassCurve.invariantDifferential_mul_clear_subst_mul_pderivSnd"
+    ],
+    "flagged": [],
+    "export": {
+      "rc": 0,
+      "seconds": 59.63
+    },
+    "export_bytes": 570761537,
+    "lean": {
+      "rc": 0,
+      "seconds": 389.41
+    },
+    "closure": 55870,
+    "nanoda": {
+      "rc": 0,
+      "seconds": 113.46
+    },
+    "nanoda_message": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\nChecked 55870 declarations with no errors",
+    "passed": true,
+    "tree_rechecked": true,
+    "package": "elliptic-curves",
+    "paths": [
+      "EllipticCurves/FormalGroup/DividedDiffDiagonal.lean",
+      "EllipticCurves/FormalGroup/InvariantDifferentialInvariance.lean",
+      "EllipticCurves/FormalGroup/LogAdditivity.lean",
+      "EllipticCurves/FormalGroup/Logarithm.lean",
+      "EllipticCurves/FormalGroup/MvPowerSeriesCurry.lean",
+      "EllipticCurves/FormalGroup/MvPowerSeriesPderiv.lean",
+      "EllipticCurves/FormalGroup/VietaDifferential.lean",
+      "EllipticCurves/FunctionField/CoordinateRingBaseChange.lean",
+      "EllipticCurves/FunctionField/CoordinateRingNormalAlgClosed.lean",
+      "EllipticCurves/FunctionField/FunctionFieldGaloisDescent.lean",
+      "EllipticCurves/FunctionField/LocalRingNormal.lean",
+      "EllipticCurves/FunctionField/PlaceDegreeComparison.lean",
+      "EllipticCurves/FunctionField/PlaceOrder.lean",
+      "EllipticCurves/FunctionField/ProjectiveDivisor.lean",
+      "EllipticCurves/Reduction/FormalGroupTangent.lean",
+      "EllipticCurves/TateModule/Continuity.lean",
+      "EllipticCurves/Torsion/NormEDSHomogeneous.lean",
+      "EllipticCurves/Torsion/TwoTorsionSplittingField.lean",
+      "EllipticCurves/Torsion/WardR1.lean"
+    ]
+  },
+  "pkg_orbicurve_cores": {
+    "source_count": 23,
+    "build": {
+      "rc": 0,
+      "seconds": 544.03
+    },
+    "modules": [
+      "OrbicurveCores.ArithTraces",
+      "OrbicurveCores.Core",
+      "OrbicurveCores.ForMathlib.ComplexEmbedding",
+      "OrbicurveCores.Fuchsian.Commensurator",
+      "OrbicurveCores.Fuchsian.DenseSubgroup",
+      "OrbicurveCores.M2.BoundaryMeasure",
+      "OrbicurveCores.M2.Final",
+      "OrbicurveCores.M2.Furstenberg",
+      "OrbicurveCores.M2.FurstenbergLimit",
+      "OrbicurveCores.M2.HopfCoords",
+      "OrbicurveCores.M2.Superrigid",
+      "OrbicurveCores.M2.TraceField",
+      "OrbicurveCores.S1.OrbLift",
+      "OrbicurveCores.S1.Rigidity.Lift",
+      "OrbicurveCores.Sharpness",
+      "OrbicurveCores.Takeuchi",
+      "OrbicurveCores.U2.Assembly",
+      "OrbicurveCores.U2.CoreMap",
+      "OrbicurveCores.U2.GaloisClosure",
+      "OrbicurveCores.U2.Noether",
+      "OrbicurveCores.U2.R3",
+      "OrbicurveCores.U2.Realize",
+      "OrbicurveCores.U2.TheoremG"
+    ],
+    "roots_by_module": {
+      "OrbicurveCores.ArithTraces": 14,
+      "OrbicurveCores.Core": 15,
+      "OrbicurveCores.ForMathlib.ComplexEmbedding": 3,
+      "OrbicurveCores.Fuchsian.Commensurator": 7,
+      "OrbicurveCores.Fuchsian.DenseSubgroup": 18,
+      "OrbicurveCores.M2.BoundaryMeasure": 32,
+      "OrbicurveCores.M2.Final": 41,
+      "OrbicurveCores.M2.Furstenberg": 96,
+      "OrbicurveCores.M2.FurstenbergLimit": 48,
+      "OrbicurveCores.M2.HopfCoords": 54,
+      "OrbicurveCores.M2.Superrigid": 15,
+      "OrbicurveCores.M2.TraceField": 12,
+      "OrbicurveCores.S1.OrbLift": 18,
+      "OrbicurveCores.S1.Rigidity.Lift": 9,
+      "OrbicurveCores.Sharpness": 111,
+      "OrbicurveCores.Takeuchi": 13,
+      "OrbicurveCores.U2.Assembly": 26,
+      "OrbicurveCores.U2.CoreMap": 9,
+      "OrbicurveCores.U2.GaloisClosure": 29,
+      "OrbicurveCores.U2.Noether": 1,
+      "OrbicurveCores.U2.R3": 8,
+      "OrbicurveCores.U2.Realize": 11,
+      "OrbicurveCores.U2.TheoremG": 9
+    },
+    "roots": 599,
+    "sample": [
+      "OrbicurveCores.mapGL_lowerL_pow",
+      "OrbicurveCores.IsArithmeticSL.sq_tr_int",
+      "OrbicurveCores.intCast_mem_rat"
+    ],
+    "flagged": [],
+    "export": {
+      "rc": 0,
+      "seconds": 98.73
+    },
+    "export_bytes": 925098430,
+    "lean": {
+      "rc": 0,
+      "seconds": 585.01
+    },
+    "closure": 95674,
+    "nanoda": {
+      "rc": 0,
+      "seconds": 195.9
+    },
+    "nanoda_message": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\nChecked 95674 declarations with no errors",
+    "passed": true,
+    "tree_rechecked": true,
+    "package": "orbicurve-cores",
+    "paths": [
+      "OrbicurveCores/ArithTraces.lean",
+      "OrbicurveCores/Core.lean",
+      "OrbicurveCores/ForMathlib/ComplexEmbedding.lean",
+      "OrbicurveCores/Fuchsian/Commensurator.lean",
+      "OrbicurveCores/Fuchsian/DenseSubgroup.lean",
+      "OrbicurveCores/M2/BoundaryMeasure.lean",
+      "OrbicurveCores/M2/Final.lean",
+      "OrbicurveCores/M2/Furstenberg.lean",
+      "OrbicurveCores/M2/FurstenbergLimit.lean",
+      "OrbicurveCores/M2/HopfCoords.lean",
+      "OrbicurveCores/M2/Superrigid.lean",
+      "OrbicurveCores/M2/TraceField.lean",
+      "OrbicurveCores/S1/OrbLift.lean",
+      "OrbicurveCores/S1/Rigidity/Lift.lean",
+      "OrbicurveCores/Sharpness.lean",
+      "OrbicurveCores/Takeuchi.lean",
+      "OrbicurveCores/U2/Assembly.lean",
+      "OrbicurveCores/U2/CoreMap.lean",
+      "OrbicurveCores/U2/GaloisClosure.lean",
+      "OrbicurveCores/U2/Noether.lean",
+      "OrbicurveCores/U2/R3.lean",
+      "OrbicurveCores/U2/Realize.lean",
+      "OrbicurveCores/U2/TheoremG.lean"
+    ]
+  },
+  "pkg_iut": {
+    "source_count": 26,
+    "build": {
+      "rc": 0,
+      "seconds": 1053.44
+    },
+    "modules": [
+      "Iut.Anabelian.Genuine.Homs",
+      "Iut.Anabelian.Genuine.Punctured",
+      "Iut.Anabelian.Model",
+      "Iut.Anabelian.Torsion",
+      "Iut.Concrete.LocalConstruct.ArchLogShell",
+      "Iut.Concrete.LocalConstruct.Haar",
+      "Iut.Concrete.LocalConstruct.Integral",
+      "Iut.Concrete.LocalConstruct.LogShell",
+      "Iut.Concrete.ModEllRepConstruct",
+      "Iut.Concrete.ModEllRepGalois",
+      "Iut.Concrete.SL2Image",
+      "Iut.Cor312.ThetaData.PlacesOver",
+      "Iut.Cor312.ThetaData.TateStructureTransport",
+      "Iut.Torsion.EDS",
+      "Iut.Tower.SerreBound",
+      "Iut.Tower.SerreCore",
+      "Iut.Tripod.Basic",
+      "Iut.Tripod.CyclicIsogeny",
+      "Iut.Tripod.CyclicLocal",
+      "Iut.Tripod.CyclicTate",
+      "Iut.Tripod.CyclicTorsion",
+      "Iut.Tripod.TorsionDegree",
+      "Iut.Tripod.TorsionNewton",
+      "Iut.Tripod.TpdGalois",
+      "Iut.Tripod.TpdInertia",
+      "Iut.Tripod.TpdTorsionRep"
+    ],
+    "roots_by_module": {
+      "Iut.Anabelian.Genuine.Homs": 32,
+      "Iut.Anabelian.Genuine.Punctured": 25,
+      "Iut.Anabelian.Model": 81,
+      "Iut.Anabelian.Torsion": 29,
+      "Iut.Concrete.LocalConstruct.ArchLogShell": 18,
+      "Iut.Concrete.LocalConstruct.Haar": 17,
+      "Iut.Concrete.LocalConstruct.Integral": 40,
+      "Iut.Concrete.LocalConstruct.LogShell": 46,
+      "Iut.Concrete.ModEllRepConstruct": 14,
+      "Iut.Concrete.ModEllRepGalois": 20,
+      "Iut.Concrete.SL2Image": 12,
+      "Iut.Cor312.ThetaData.PlacesOver": 21,
+      "Iut.Cor312.ThetaData.TateStructureTransport": 23,
+      "Iut.Torsion.EDS": 66,
+      "Iut.Tower.SerreBound": 5,
+      "Iut.Tower.SerreCore": 14,
+      "Iut.Tripod.Basic": 73,
+      "Iut.Tripod.CyclicIsogeny": 77,
+      "Iut.Tripod.CyclicLocal": 32,
+      "Iut.Tripod.CyclicTate": 5,
+      "Iut.Tripod.CyclicTorsion": 27,
+      "Iut.Tripod.TorsionDegree": 25,
+      "Iut.Tripod.TorsionNewton": 8,
+      "Iut.Tripod.TpdGalois": 24,
+      "Iut.Tripod.TpdInertia": 14,
+      "Iut.Tripod.TpdTorsionRep": 23
+    },
+    "roots": 771,
+    "sample": [
+      "Iut.Anabelian.Genuine.valSub",
+      "Iut.Anabelian.Genuine.act_generic_of_mem_geom",
+      "Iut.Anabelian.Genuine.geom_normal"
+    ],
+    "flagged": [],
+    "export": {
+      "rc": 0,
+      "seconds": 123.7
+    },
+    "export_bytes": 985561023,
+    "lean": {
+      "rc": 0,
+      "seconds": 681.02
+    },
+    "closure": 96572,
+    "nanoda": {
+      "rc": 0,
+      "seconds": 190.48
+    },
+    "nanoda_message": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\nChecked 96572 declarations with no errors",
+    "passed": true,
+    "tree_rechecked": true,
+    "package": "iut",
+    "paths": [
+      "Iut/Anabelian/Genuine/Homs.lean",
+      "Iut/Anabelian/Genuine/Punctured.lean",
+      "Iut/Anabelian/Model.lean",
+      "Iut/Anabelian/Torsion.lean",
+      "Iut/Concrete/LocalConstruct/ArchLogShell.lean",
+      "Iut/Concrete/LocalConstruct/Haar.lean",
+      "Iut/Concrete/LocalConstruct/Integral.lean",
+      "Iut/Concrete/LocalConstruct/LogShell.lean",
+      "Iut/Concrete/ModEllRepConstruct.lean",
+      "Iut/Concrete/ModEllRepGalois.lean",
+      "Iut/Concrete/SL2Image.lean",
+      "Iut/Cor312/ThetaData/PlacesOver.lean",
+      "Iut/Cor312/ThetaData/TateStructureTransport.lean",
+      "Iut/Torsion/EDS.lean",
+      "Iut/Tower/SerreBound.lean",
+      "Iut/Tower/SerreCore.lean",
+      "Iut/Tripod/Basic.lean",
+      "Iut/Tripod/CyclicIsogeny.lean",
+      "Iut/Tripod/CyclicLocal.lean",
+      "Iut/Tripod/CyclicTate.lean",
+      "Iut/Tripod/CyclicTorsion.lean",
+      "Iut/Tripod/TorsionDegree.lean",
+      "Iut/Tripod/TorsionNewton.lean",
+      "Iut/Tripod/TpdGalois.lean",
+      "Iut/Tripod/TpdInertia.lean",
+      "Iut/Tripod/TpdTorsionRep.lean"
+    ]
+  },
+  "pkg_carleson": {
+    "source_count": 27,
+    "build": {
+      "rc": 0,
+      "seconds": 131.85
+    },
+    "modules": [
+      "Carleson.Calculations",
+      "Carleson.Defs",
+      "Carleson.DoublingMeasure",
+      "Carleson.LipschitzNorm",
+      "Carleson.ProofData",
+      "Carleson.ToMathlib.Annulus",
+      "Carleson.ToMathlib.BoundedFiniteSupport",
+      "Carleson.ToMathlib.CoveredByBalls",
+      "Carleson.ToMathlib.Data.ENNReal",
+      "Carleson.ToMathlib.ENorm",
+      "Carleson.ToMathlib.HardyLittlewood",
+      "Carleson.ToMathlib.Interval",
+      "Carleson.ToMathlib.MeasureTheory.Integral.Average",
+      "Carleson.ToMathlib.MeasureTheory.Integral.IntegrableOn",
+      "Carleson.ToMathlib.MeasureTheory.Integral.Lebesgue",
+      "Carleson.ToMathlib.MeasureTheory.Measure.IsDoubling",
+      "Carleson.ToMathlib.MeasureTheory.Measure.NNReal",
+      "Carleson.ToMathlib.Misc",
+      "Carleson.ToMathlib.Order.ConditionallyCompleteLattice.Basic",
+      "Carleson.ToMathlib.Order.ConditionallyCompleteLattice.Indexed",
+      "Carleson.ToMathlib.RealInterpolation.InterpolatedExponents",
+      "Carleson.ToMathlib.RealInterpolation.Main",
+      "Carleson.ToMathlib.RealInterpolation.Minkowski",
+      "Carleson.ToMathlib.RealInterpolation.Misc",
+      "Carleson.ToMathlib.WeakType",
+      "Carleson.TwoSidedCarleson.Basic",
+      "Carleson.TwoSidedCarleson.WeakCalderonZygmund"
+    ],
+    "roots_by_module": {
+      "Carleson.Calculations": 29,
+      "Carleson.Defs": 82,
+      "Carleson.DoublingMeasure": 92,
+      "Carleson.LipschitzNorm": 9,
+      "Carleson.ProofData": 51,
+      "Carleson.ToMathlib.Annulus": 201,
+      "Carleson.ToMathlib.BoundedFiniteSupport": 15,
+      "Carleson.ToMathlib.CoveredByBalls": 28,
+      "Carleson.ToMathlib.Data.ENNReal": 14,
+      "Carleson.ToMathlib.ENorm": 42,
+      "Carleson.ToMathlib.HardyLittlewood": 80,
+      "Carleson.ToMathlib.Interval": 8,
+      "Carleson.ToMathlib.MeasureTheory.Integral.Average": 4,
+      "Carleson.ToMathlib.MeasureTheory.Integral.IntegrableOn": 1,
+      "Carleson.ToMathlib.MeasureTheory.Integral.Lebesgue": 12,
+      "Carleson.ToMathlib.MeasureTheory.Measure.IsDoubling": 34,
+      "Carleson.ToMathlib.MeasureTheory.Measure.NNReal": 51,
+      "Carleson.ToMathlib.Misc": 99,
+      "Carleson.ToMathlib.Order.ConditionallyCompleteLattice.Basic": 4,
+      "Carleson.ToMathlib.Order.ConditionallyCompleteLattice.Indexed": 0,
+      "Carleson.ToMathlib.RealInterpolation.InterpolatedExponents": 127,
+      "Carleson.ToMathlib.RealInterpolation.Main": 52,
+      "Carleson.ToMathlib.RealInterpolation.Minkowski": 39,
+      "Carleson.ToMathlib.RealInterpolation.Misc": 140,
+      "Carleson.ToMathlib.WeakType": 96,
+      "Carleson.TwoSidedCarleson.Basic": 9,
+      "Carleson.TwoSidedCarleson.WeakCalderonZygmund": 130
+    },
+    "roots": 1449,
+    "sample": [
+      "add_le_pow_two",
+      "calculation_5",
+      "near_1_geometric_bound"
+    ],
+    "flagged": [],
+    "export": {
+      "rc": 0,
+      "seconds": 49.45
+    },
+    "export_bytes": 345198538,
+    "lean": {
+      "rc": 0,
+      "seconds": 169.17
+    },
+    "closure": 53434,
+    "nanoda": {
+      "rc": 0,
+      "seconds": 39.48
+    },
+    "nanoda_message": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\nChecked 53434 declarations with no errors",
+    "passed": true,
+    "tree_rechecked": true,
+    "package": "carleson",
+    "paths": [
+      "Carleson/Calculations.lean",
+      "Carleson/Defs.lean",
+      "Carleson/DoublingMeasure.lean",
+      "Carleson/LipschitzNorm.lean",
+      "Carleson/ProofData.lean",
+      "Carleson/ToMathlib/Annulus.lean",
+      "Carleson/ToMathlib/BoundedFiniteSupport.lean",
+      "Carleson/ToMathlib/CoveredByBalls.lean",
+      "Carleson/ToMathlib/Data/ENNReal.lean",
+      "Carleson/ToMathlib/ENorm.lean",
+      "Carleson/ToMathlib/HardyLittlewood.lean",
+      "Carleson/ToMathlib/Interval.lean",
+      "Carleson/ToMathlib/MeasureTheory/Integral/Average.lean",
+      "Carleson/ToMathlib/MeasureTheory/Integral/IntegrableOn.lean",
+      "Carleson/ToMathlib/MeasureTheory/Integral/Lebesgue.lean",
+      "Carleson/ToMathlib/MeasureTheory/Measure/IsDoubling.lean",
+      "Carleson/ToMathlib/MeasureTheory/Measure/NNReal.lean",
+      "Carleson/ToMathlib/Misc.lean",
+      "Carleson/ToMathlib/Order/ConditionallyCompleteLattice/Basic.lean",
+      "Carleson/ToMathlib/Order/ConditionallyCompleteLattice/Indexed.lean",
+      "Carleson/ToMathlib/RealInterpolation/InterpolatedExponents.lean",
+      "Carleson/ToMathlib/RealInterpolation/Main.lean",
+      "Carleson/ToMathlib/RealInterpolation/Minkowski.lean",
+      "Carleson/ToMathlib/RealInterpolation/Misc.lean",
+      "Carleson/ToMathlib/WeakType.lean",
+      "Carleson/TwoSidedCarleson/Basic.lean",
+      "Carleson/TwoSidedCarleson/WeakCalderonZygmund.lean"
+    ]
+  },
+  "pkg_PrimeNumberTheoremAnd": {
+    "source_count": 52,
+    "build": {
+      "rc": 0,
+      "seconds": 293.84
+    },
+    "modules": [
+      "PrimeNumberTheoremAnd.Catalan",
+      "PrimeNumberTheoremAnd.Catalan.Consequences",
+      "PrimeNumberTheoremAnd.Catalan.OrdinaryZetaContinuation",
+      "PrimeNumberTheoremAnd.Catalan.OrdinaryZetaZeroFree",
+      "PrimeNumberTheoremAnd.Catalan.Wiener",
+      "PrimeNumberTheoremAnd.Catalan.WienerBounds",
+      "PrimeNumberTheoremAnd.Catalan.WienerFourier",
+      "PrimeNumberTheoremAnd.Catalan.WienerLimits",
+      "PrimeNumberTheoremAnd.Erdos970",
+      "PrimeNumberTheoremAnd.Erdos970.Auxiliary",
+      "PrimeNumberTheoremAnd.Erdos970.Consequences",
+      "PrimeNumberTheoremAnd.Erdos970.Defs",
+      "PrimeNumberTheoremAnd.Erdos970.EulerMaclaurin",
+      "PrimeNumberTheoremAnd.Erdos970.Fourier",
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport",
+      "PrimeNumberTheoremAnd.Erdos970.Mathlib.Algebra.Notation.Support",
+      "PrimeNumberTheoremAnd.Erdos970.Mathlib.Analysis.Asymptotics.Asymptotics",
+      "PrimeNumberTheoremAnd.Erdos970.Mathlib.Analysis.SpecialFunctions.Log.Basic",
+      "PrimeNumberTheoremAnd.Erdos970.MellinCalculus",
+      "PrimeNumberTheoremAnd.Erdos970.MertensClassical",
+      "PrimeNumberTheoremAnd.Erdos970.Rectangle",
+      "PrimeNumberTheoremAnd.Erdos970.ResidueCalcOnRectangles",
+      "PrimeNumberTheoremAnd.Erdos970.SmoothExistence",
+      "PrimeNumberTheoremAnd.Erdos970.Sobolev",
+      "PrimeNumberTheoremAnd.Erdos970.Tactic.AdditiveCombination",
+      "PrimeNumberTheoremAnd.Erdos970.Wiener",
+      "PrimeNumberTheoremAnd.Erdos970.ZetaBounds",
+      "PrimeNumberTheoremAnd.Erdos970.ZetaConj",
+      "PrimeNumberTheoremAnd.Fourier",
+      "PrimeNumberTheoremAnd.SiegelZeros.CartanBounds",
+      "PrimeNumberTheoremAnd.SiegelZeros.Counting",
+      "PrimeNumberTheoremAnd.SiegelZeros.DivisorBasics",
+      "PrimeNumberTheoremAnd.SiegelZeros.DivisorLimits",
+      "PrimeNumberTheoremAnd.SiegelZeros.DivisorProducts",
+      "PrimeNumberTheoremAnd.SiegelZeros.Exponential",
+      "PrimeNumberTheoremAnd.SiegelZeros.Factorization",
+      "PrimeNumberTheoremAnd.SiegelZeros.Growth",
+      "PrimeNumberTheoremAnd.SiegelZeros.HadamardSupport",
+      "PrimeNumberTheoremAnd.SiegelZeros.ProductBounds",
+      "PrimeNumberTheoremAnd.SiegelZeros.Products",
+      "PrimeNumberTheoremAnd.SiegelZeros.Summability",
+      "PrimeNumberTheoremAnd.SmoothExistence",
+      "PrimeNumberTheoremAnd.Sobolev",
+      "PrimeNumberTheoremAnd.Wiener",
+      "PrimeNumberTheoremAnd.ZetaFive",
+      "PrimeNumberTheoremAnd.ZetaFive.Consequences",
+      "PrimeNumberTheoremAnd.ZetaFive.Fourier",
+      "PrimeNumberTheoremAnd.ZetaFive.SmoothExistence",
+      "PrimeNumberTheoremAnd.ZetaFive.Sobolev",
+      "PrimeNumberTheoremAnd.ZetaFive.Wiener",
+      "PrimeNumberTheoremAnd.IEANTN.Mertens",
+      "PrimeNumberTheoremAnd.PerronFormula"
+    ],
+    "roots_by_module": {
+      "PrimeNumberTheoremAnd.Catalan": 0,
+      "PrimeNumberTheoremAnd.Catalan.Consequences": 4,
+      "PrimeNumberTheoremAnd.Catalan.OrdinaryZetaContinuation": 11,
+      "PrimeNumberTheoremAnd.Catalan.OrdinaryZetaZeroFree": 4,
+      "PrimeNumberTheoremAnd.Catalan.Wiener": 43,
+      "PrimeNumberTheoremAnd.Catalan.WienerBounds": 47,
+      "PrimeNumberTheoremAnd.Catalan.WienerFourier": 27,
+      "PrimeNumberTheoremAnd.Catalan.WienerLimits": 66,
+      "PrimeNumberTheoremAnd.Erdos970": 0,
+      "PrimeNumberTheoremAnd.Erdos970.Auxiliary": 12,
+      "PrimeNumberTheoremAnd.Erdos970.Consequences": 96,
+      "PrimeNumberTheoremAnd.Erdos970.Defs": 37,
+      "PrimeNumberTheoremAnd.Erdos970.EulerMaclaurin": 8,
+      "PrimeNumberTheoremAnd.Erdos970.Fourier": 18,
+      "PrimeNumberTheoremAnd.Erdos970.HadamardSupport": 242,
+      "PrimeNumberTheoremAnd.Erdos970.Mathlib.Algebra.Notation.Support": 2,
+      "PrimeNumberTheoremAnd.Erdos970.Mathlib.Analysis.Asymptotics.Asymptotics": 5,
+      "PrimeNumberTheoremAnd.Erdos970.Mathlib.Analysis.SpecialFunctions.Log.Basic": 1,
+      "PrimeNumberTheoremAnd.Erdos970.MellinCalculus": 68,
+      "PrimeNumberTheoremAnd.Erdos970.MertensClassical": 90,
+      "PrimeNumberTheoremAnd.Erdos970.Rectangle": 50,
+      "PrimeNumberTheoremAnd.Erdos970.ResidueCalcOnRectangles": 79,
+      "PrimeNumberTheoremAnd.Erdos970.SmoothExistence": 2,
+      "PrimeNumberTheoremAnd.Erdos970.Sobolev": 95,
+      "PrimeNumberTheoremAnd.Erdos970.Tactic.AdditiveCombination": 10,
+      "PrimeNumberTheoremAnd.Erdos970.Wiener": 239,
+      "PrimeNumberTheoremAnd.Erdos970.ZetaBounds": 174,
+      "PrimeNumberTheoremAnd.Erdos970.ZetaConj": 5,
+      "PrimeNumberTheoremAnd.Fourier": 6,
+      "PrimeNumberTheoremAnd.SiegelZeros.CartanBounds": 44,
+      "PrimeNumberTheoremAnd.SiegelZeros.Counting": 42,
+      "PrimeNumberTheoremAnd.SiegelZeros.DivisorBasics": 28,
+      "PrimeNumberTheoremAnd.SiegelZeros.DivisorLimits": 12,
+      "PrimeNumberTheoremAnd.SiegelZeros.DivisorProducts": 30,
+      "PrimeNumberTheoremAnd.SiegelZeros.Exponential": 3,
+      "PrimeNumberTheoremAnd.SiegelZeros.Factorization": 11,
+      "PrimeNumberTheoremAnd.SiegelZeros.Growth": 5,
+      "PrimeNumberTheoremAnd.SiegelZeros.HadamardSupport": 0,
+      "PrimeNumberTheoremAnd.SiegelZeros.ProductBounds": 22,
+      "PrimeNumberTheoremAnd.SiegelZeros.Products": 33,
+      "PrimeNumberTheoremAnd.SiegelZeros.Summability": 12,
+      "PrimeNumberTheoremAnd.SmoothExistence": 1,
+      "PrimeNumberTheoremAnd.Sobolev": 93,
+      "PrimeNumberTheoremAnd.Wiener": 187,
+      "PrimeNumberTheoremAnd.ZetaFive": 0,
+      "PrimeNumberTheoremAnd.ZetaFive.Consequences": 4,
+      "PrimeNumberTheoremAnd.ZetaFive.Fourier": 6,
+      "PrimeNumberTheoremAnd.ZetaFive.SmoothExistence": 1,
+      "PrimeNumberTheoremAnd.ZetaFive.Sobolev": 93,
+      "PrimeNumberTheoremAnd.ZetaFive.Wiener": 183,
+      "PrimeNumberTheoremAnd.IEANTN.Mertens": 90,
+      "PrimeNumberTheoremAnd.PerronFormula": 59
+    },
+    "roots": 2400,
+    "sample": [
+      "CatalanPNT.WeakPNT''",
+      "CatalanPNT.WeakPNT'",
+      "CatalanPNT.chebyshev_asymptotic"
+    ],
+    "flagged": [
+      "CatalanPNT.vonMangoldt_cheby",
+      "Erdos970.vonMangoldt_cheby",
+      "vonMangoldt_cheby",
+      "ZetaFivePNT.vonMangoldt_cheby"
+    ],
+    "export": {
+      "rc": 0,
+      "seconds": 85.58
+    },
+    "export_bytes": 664524889,
+    "lean": {
+      "rc": 0,
+      "seconds": 435.08
+    },
+    "closure": 85633,
+    "nanoda": {
+      "rc": 0,
+      "seconds": 126.84
+    },
+    "nanoda_message": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\nChecked 85633 declarations with no errors",
+    "passed": true,
+    "tree_rechecked": true,
+    "package": "PrimeNumberTheoremAnd",
+    "paths": [
+      "PrimeNumberTheoremAnd/Catalan.lean",
+      "PrimeNumberTheoremAnd/Catalan/Consequences.lean",
+      "PrimeNumberTheoremAnd/Catalan/OrdinaryZetaContinuation.lean",
+      "PrimeNumberTheoremAnd/Catalan/OrdinaryZetaZeroFree.lean",
+      "PrimeNumberTheoremAnd/Catalan/Wiener.lean",
+      "PrimeNumberTheoremAnd/Catalan/WienerBounds.lean",
+      "PrimeNumberTheoremAnd/Catalan/WienerFourier.lean",
+      "PrimeNumberTheoremAnd/Catalan/WienerLimits.lean",
+      "PrimeNumberTheoremAnd/Erdos970.lean",
+      "PrimeNumberTheoremAnd/Erdos970/Auxiliary.lean",
+      "PrimeNumberTheoremAnd/Erdos970/Consequences.lean",
+      "PrimeNumberTheoremAnd/Erdos970/Defs.lean",
+      "PrimeNumberTheoremAnd/Erdos970/EulerMaclaurin.lean",
+      "PrimeNumberTheoremAnd/Erdos970/Fourier.lean",
+      "PrimeNumberTheoremAnd/Erdos970/HadamardSupport.lean",
+      "PrimeNumberTheoremAnd/Erdos970/Mathlib/Algebra/Notation/Support.lean",
+      "PrimeNumberTheoremAnd/Erdos970/Mathlib/Analysis/Asymptotics/Asymptotics.lean",
+      "PrimeNumberTheoremAnd/Erdos970/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean",
+      "PrimeNumberTheoremAnd/Erdos970/MellinCalculus.lean",
+      "PrimeNumberTheoremAnd/Erdos970/MertensClassical.lean",
+      "PrimeNumberTheoremAnd/Erdos970/Rectangle.lean",
+      "PrimeNumberTheoremAnd/Erdos970/ResidueCalcOnRectangles.lean",
+      "PrimeNumberTheoremAnd/Erdos970/SmoothExistence.lean",
+      "PrimeNumberTheoremAnd/Erdos970/Sobolev.lean",
+      "PrimeNumberTheoremAnd/Erdos970/Tactic/AdditiveCombination.lean",
+      "PrimeNumberTheoremAnd/Erdos970/Wiener.lean",
+      "PrimeNumberTheoremAnd/Erdos970/ZetaBounds.lean",
+      "PrimeNumberTheoremAnd/Erdos970/ZetaConj.lean",
+      "PrimeNumberTheoremAnd/Fourier.lean",
+      "PrimeNumberTheoremAnd/SiegelZeros/CartanBounds.lean",
+      "PrimeNumberTheoremAnd/SiegelZeros/Counting.lean",
+      "PrimeNumberTheoremAnd/SiegelZeros/DivisorBasics.lean",
+      "PrimeNumberTheoremAnd/SiegelZeros/DivisorLimits.lean",
+      "PrimeNumberTheoremAnd/SiegelZeros/DivisorProducts.lean",
+      "PrimeNumberTheoremAnd/SiegelZeros/Exponential.lean",
+      "PrimeNumberTheoremAnd/SiegelZeros/Factorization.lean",
+      "PrimeNumberTheoremAnd/SiegelZeros/Growth.lean",
+      "PrimeNumberTheoremAnd/SiegelZeros/HadamardSupport.lean",
+      "PrimeNumberTheoremAnd/SiegelZeros/ProductBounds.lean",
+      "PrimeNumberTheoremAnd/SiegelZeros/Products.lean",
+      "PrimeNumberTheoremAnd/SiegelZeros/Summability.lean",
+      "PrimeNumberTheoremAnd/SmoothExistence.lean",
+      "PrimeNumberTheoremAnd/Sobolev.lean",
+      "PrimeNumberTheoremAnd/Wiener.lean",
+      "PrimeNumberTheoremAnd/ZetaFive.lean",
+      "PrimeNumberTheoremAnd/ZetaFive/Consequences.lean",
+      "PrimeNumberTheoremAnd/ZetaFive/Fourier.lean",
+      "PrimeNumberTheoremAnd/ZetaFive/SmoothExistence.lean",
+      "PrimeNumberTheoremAnd/ZetaFive/Sobolev.lean",
+      "PrimeNumberTheoremAnd/ZetaFive/Wiener.lean",
+      "PrimeNumberTheoremAnd/IEANTN/Mertens.lean",
+      "PrimeNumberTheoremAnd/PerronFormula.lean"
+    ]
+  },
+  "pkg_gromov": {
+    "source_count": 60,
+    "build": {
+      "rc": 0,
+      "seconds": 695.48
+    },
+    "modules": [
+      "Gromov.BoundedDoubling",
+      "Gromov.Complexification",
+      "Gromov.Convolution",
+      "Gromov.CutoffInequality",
+      "Gromov.Defs",
+      "Gromov.Defs.Convolution",
+      "Gromov.Defs.LipschitzH",
+      "Gromov.Defs.Measure",
+      "Gromov.Defs.WordMetric",
+      "Gromov.FormalConjecturesCheck",
+      "Gromov.Gromov",
+      "Gromov.GrowthZero",
+      "Gromov.Harmonic",
+      "Gromov.Harmonic.CaseOne",
+      "Gromov.Harmonic.Convolution",
+      "Gromov.Harmonic.LaplaceLinear",
+      "Gromov.Harmonic.MuConv",
+      "Gromov.Harmonic.Proposition318",
+      "Gromov.Harmonic.SelfAdjoint",
+      "Gromov.HarmonicR2",
+      "Gromov.Laplace",
+      "Gromov.Lemma326",
+      "Gromov.LipschitzNorm",
+      "Gromov.MatrixSubsum",
+      "Gromov.MatrixSubsum.Subsums",
+      "Gromov.NilpotentFinite",
+      "Gromov.Packing",
+      "Gromov.Poincare",
+      "Gromov.PolynomialGrowth",
+      "Gromov.QuadraticForm",
+      "Gromov.Representation",
+      "Gromov.RhoAbelian",
+      "Gromov.Theorem31Input",
+      "Gromov.Theorem323",
+      "Gromov.Theorem38",
+      "Gromov.ThreeTwoGenerates",
+      "Gromov.ThreeTwoGrowth",
+      "Gromov.ToMathlib.Analysis.Matrix.StarNormalEigen",
+      "Gromov.ToMathlib.Analysis.Matrix.Unitary",
+      "Gromov.ToMathlib.Data.List.Infix",
+      "Gromov.ToMathlib.GroupTheory.Closure",
+      "Gromov.ToMathlib.LinearAlgebra.Matrix.Det",
+      "Gromov.ToMathlib.LinearAlgebra.Matrix.PosDef",
+      "Gromov.Unipotent.Commutator",
+      "Gromov.Unipotent.FG",
+      "Gromov.Unipotent.GammaN",
+      "Gromov.UnipotentGromov",
+      "Gromov.Unitary.Basic",
+      "Gromov.Unitary.CentralTrivial",
+      "Gromov.Unitary.HnEps",
+      "Gromov.Unitary.HnLowerBound",
+      "Gromov.Unitary.Packing",
+      "Gromov.Unitary.WeylTrick",
+      "Gromov.Unitary.Words",
+      "Gromov.UnitaryGromov",
+      "Gromov.VWrapper",
+      "Gromov.Vendor.Carleson.ToMathlib.Analysis.Convolution",
+      "Gromov.Vendor.Carleson.ToMathlib.MeasureTheory.Function.LpSeminorm.Basic",
+      "Gromov.Vendor.Carleson.ToMathlib.MeasureTheory.Integral.MeanInequalities",
+      "Gromov.Vendor.Carleson.ToMathlib.MeasureTheory.Measure.Haar.Unique"
+    ],
+    "roots_by_module": {
+      "Gromov.BoundedDoubling": 1,
+      "Gromov.Complexification": 61,
+      "Gromov.Convolution": 6,
+      "Gromov.CutoffInequality": 2,
+      "Gromov.Defs": 17,
+      "Gromov.Defs.Convolution": 14,
+      "Gromov.Defs.LipschitzH": 42,
+      "Gromov.Defs.Measure": 26,
+      "Gromov.Defs.WordMetric": 53,
+      "Gromov.FormalConjecturesCheck": 13,
+      "Gromov.Gromov": 7,
+      "Gromov.GrowthZero": 26,
+      "Gromov.Harmonic": 4,
+      "Gromov.Harmonic.CaseOne": 2,
+      "Gromov.Harmonic.Convolution": 13,
+      "Gromov.Harmonic.LaplaceLinear": 19,
+      "Gromov.Harmonic.MuConv": 11,
+      "Gromov.Harmonic.Proposition318": 20,
+      "Gromov.Harmonic.SelfAdjoint": 18,
+      "Gromov.HarmonicR2": 2,
+      "Gromov.Laplace": 0,
+      "Gromov.Lemma326": 11,
+      "Gromov.LipschitzNorm": 12,
+      "Gromov.MatrixSubsum": 15,
+      "Gromov.MatrixSubsum.Subsums": 12,
+      "Gromov.NilpotentFinite": 1,
+      "Gromov.Packing": 63,
+      "Gromov.Poincare": 19,
+      "Gromov.PolynomialGrowth": 3,
+      "Gromov.QuadraticForm": 36,
+      "Gromov.Representation": 31,
+      "Gromov.RhoAbelian": 17,
+      "Gromov.Theorem31Input": 3,
+      "Gromov.Theorem323": 6,
+      "Gromov.Theorem38": 5,
+      "Gromov.ThreeTwoGenerates": 8,
+      "Gromov.ThreeTwoGrowth": 18,
+      "Gromov.ToMathlib.Analysis.Matrix.StarNormalEigen": 6,
+      "Gromov.ToMathlib.Analysis.Matrix.Unitary": 1,
+      "Gromov.ToMathlib.Data.List.Infix": 1,
+      "Gromov.ToMathlib.GroupTheory.Closure": 5,
+      "Gromov.ToMathlib.LinearAlgebra.Matrix.Det": 4,
+      "Gromov.ToMathlib.LinearAlgebra.Matrix.PosDef": 1,
+      "Gromov.Unipotent.Commutator": 14,
+      "Gromov.Unipotent.FG": 15,
+      "Gromov.Unipotent.GammaN": 6,
+      "Gromov.UnipotentGromov": 10,
+      "Gromov.Unitary.Basic": 10,
+      "Gromov.Unitary.CentralTrivial": 3,
+      "Gromov.Unitary.HnEps": 79,
+      "Gromov.Unitary.HnLowerBound": 10,
+      "Gromov.Unitary.Packing": 4,
+      "Gromov.Unitary.WeylTrick": 1,
+      "Gromov.Unitary.Words": 17,
+      "Gromov.UnitaryGromov": 4,
+      "Gromov.VWrapper": 54,
+      "Gromov.Vendor.Carleson.ToMathlib.Analysis.Convolution": 2,
+      "Gromov.Vendor.Carleson.ToMathlib.MeasureTheory.Function.LpSeminorm.Basic": 3,
+      "Gromov.Vendor.Carleson.ToMathlib.MeasureTheory.Integral.MeanInequalities": 15,
+      "Gromov.Vendor.Carleson.ToMathlib.MeasureTheory.Measure.Haar.Unique": 2
+    },
+    "roots": 884,
+    "sample": [
+      "GeneratesNS.exists_bounded_doubling_subspace",
+      "Cx.isometryProdL2",
+      "Cx.csmul_snd"
+    ],
+    "flagged": [
+      "GeneratesNS.F_n_conv_mu_lim"
+    ],
+    "export": {
+      "rc": 0,
+      "seconds": 89.49
+    },
+    "export_bytes": 729135955,
+    "lean": {
+      "rc": 0,
+      "seconds": 478.87
+    },
+    "closure": 84889,
+    "nanoda": {
+      "rc": 0,
+      "seconds": 135.21
+    },
+    "nanoda_message": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\nChecked 84889 declarations with no errors",
+    "passed": true,
+    "tree_rechecked": true,
+    "package": "gromov",
+    "paths": [
+      "Gromov/BoundedDoubling.lean",
+      "Gromov/Complexification.lean",
+      "Gromov/Convolution.lean",
+      "Gromov/CutoffInequality.lean",
+      "Gromov/Defs.lean",
+      "Gromov/Defs/Convolution.lean",
+      "Gromov/Defs/LipschitzH.lean",
+      "Gromov/Defs/Measure.lean",
+      "Gromov/Defs/WordMetric.lean",
+      "Gromov/FormalConjecturesCheck.lean",
+      "Gromov/Gromov.lean",
+      "Gromov/GrowthZero.lean",
+      "Gromov/Harmonic.lean",
+      "Gromov/Harmonic/CaseOne.lean",
+      "Gromov/Harmonic/Convolution.lean",
+      "Gromov/Harmonic/LaplaceLinear.lean",
+      "Gromov/Harmonic/MuConv.lean",
+      "Gromov/Harmonic/Proposition318.lean",
+      "Gromov/Harmonic/SelfAdjoint.lean",
+      "Gromov/HarmonicR2.lean",
+      "Gromov/Laplace.lean",
+      "Gromov/Lemma326.lean",
+      "Gromov/LipschitzNorm.lean",
+      "Gromov/MatrixSubsum.lean",
+      "Gromov/MatrixSubsum/Subsums.lean",
+      "Gromov/NilpotentFinite.lean",
+      "Gromov/Packing.lean",
+      "Gromov/Poincare.lean",
+      "Gromov/PolynomialGrowth.lean",
+      "Gromov/QuadraticForm.lean",
+      "Gromov/Representation.lean",
+      "Gromov/RhoAbelian.lean",
+      "Gromov/Theorem31Input.lean",
+      "Gromov/Theorem323.lean",
+      "Gromov/Theorem38.lean",
+      "Gromov/ThreeTwoGenerates.lean",
+      "Gromov/ThreeTwoGrowth.lean",
+      "Gromov/ToMathlib/Analysis/Matrix/StarNormalEigen.lean",
+      "Gromov/ToMathlib/Analysis/Matrix/Unitary.lean",
+      "Gromov/ToMathlib/Data/List/Infix.lean",
+      "Gromov/ToMathlib/GroupTheory/Closure.lean",
+      "Gromov/ToMathlib/LinearAlgebra/Matrix/Det.lean",
+      "Gromov/ToMathlib/LinearAlgebra/Matrix/PosDef.lean",
+      "Gromov/Unipotent/Commutator.lean",
+      "Gromov/Unipotent/FG.lean",
+      "Gromov/Unipotent/GammaN.lean",
+      "Gromov/UnipotentGromov.lean",
+      "Gromov/Unitary/Basic.lean",
+      "Gromov/Unitary/CentralTrivial.lean",
+      "Gromov/Unitary/HnEps.lean",
+      "Gromov/Unitary/HnLowerBound.lean",
+      "Gromov/Unitary/Packing.lean",
+      "Gromov/Unitary/WeylTrick.lean",
+      "Gromov/Unitary/Words.lean",
+      "Gromov/UnitaryGromov.lean",
+      "Gromov/VWrapper.lean",
+      "Gromov/Vendor/Carleson/ToMathlib/Analysis/Convolution.lean",
+      "Gromov/Vendor/Carleson/ToMathlib/MeasureTheory/Function/LpSeminorm/Basic.lean",
+      "Gromov/Vendor/Carleson/ToMathlib/MeasureTheory/Integral/MeanInequalities.lean",
+      "Gromov/Vendor/Carleson/ToMathlib/MeasureTheory/Measure/Haar/Unique.lean"
+    ]
+  },
+  "pkg_schoenflies_lean": {
+    "source_count": 66,
+    "build": {
+      "rc": 0,
+      "seconds": 332.2
+    },
+    "modules": [
+      "Schoenflies.Accessible",
+      "Schoenflies.ArcCollars",
+      "Schoenflies.ArcComplement",
+      "Schoenflies.ArcComplementPrep",
+      "Schoenflies.ArcMonotone",
+      "Schoenflies.BoundaryAnchors",
+      "Schoenflies.BoundaryContinuity2",
+      "Schoenflies.BoundaryCycles",
+      "Schoenflies.Bounded",
+      "Schoenflies.CommonSubdivision",
+      "Schoenflies.Concatenate",
+      "Schoenflies.Direction",
+      "Schoenflies.Endgame",
+      "Schoenflies.FaceCyclesProof",
+      "Schoenflies.FiniteTransfer",
+      "Schoenflies.FiniteTransferTarget",
+      "Schoenflies.FiniteTransferTargetMesh",
+      "Schoenflies.FreshDenseSelection",
+      "Schoenflies.GeneratedStructure",
+      "Schoenflies.Graph.Cycle",
+      "Schoenflies.Graph.Degree",
+      "Schoenflies.Graph.K33Land",
+      "Schoenflies.Graph.OuterFace",
+      "Schoenflies.Graph.PathGraph",
+      "Schoenflies.Graph.Tree",
+      "Schoenflies.GridAttach",
+      "Schoenflies.InitialPair",
+      "Schoenflies.InitialPairFixed",
+      "Schoenflies.Inversion",
+      "Schoenflies.LimitMap",
+      "Schoenflies.LocallyPolygonal",
+      "Schoenflies.MatchedSplit",
+      "Schoenflies.ModelCurve",
+      "Schoenflies.OuterChain",
+      "Schoenflies.OverlayExtension",
+      "Schoenflies.OverlayGraph",
+      "Schoenflies.Parity",
+      "Schoenflies.ParitySplitting",
+      "Schoenflies.PolyArcRealize",
+      "Schoenflies.PolyLocal",
+      "Schoenflies.PrePolygonArc",
+      "Schoenflies.QuantitativeForwardStages",
+      "Schoenflies.QuantitativeRecursion",
+      "Schoenflies.Realization",
+      "Schoenflies.RealizeSplit",
+      "Schoenflies.RealizeSubdiv",
+      "Schoenflies.RefinementStars",
+      "Schoenflies.SimpleArc",
+      "Schoenflies.SkeletonAccess",
+      "Schoenflies.SkeletonLocal",
+      "Schoenflies.SkeletonSectors",
+      "Schoenflies.SourceAttachment",
+      "Schoenflies.SourceJoining",
+      "Schoenflies.SourceOverlay",
+      "Schoenflies.Square",
+      "Schoenflies.SquareCycle",
+      "Schoenflies.SquareMesh",
+      "Schoenflies.SquareMeshClosed",
+      "Schoenflies.SquareMeshConnected",
+      "Schoenflies.SquareMeshFixed",
+      "Schoenflies.SquareMover",
+      "Schoenflies.Strip",
+      "Schoenflies.StripLocal",
+      "Schoenflies.Subarc",
+      "Schoenflies.TargetOverlay",
+      "Schoenflies.Jordan"
+    ],
+    "roots_by_module": {
+      "Schoenflies.Accessible": 19,
+      "Schoenflies.ArcCollars": 243,
+      "Schoenflies.ArcComplement": 58,
+      "Schoenflies.ArcComplementPrep": 89,
+      "Schoenflies.ArcMonotone": 36,
+      "Schoenflies.BoundaryAnchors": 28,
+      "Schoenflies.BoundaryContinuity2": 25,
+      "Schoenflies.BoundaryCycles": 45,
+      "Schoenflies.Bounded": 7,
+      "Schoenflies.CommonSubdivision": 147,
+      "Schoenflies.Concatenate": 28,
+      "Schoenflies.Direction": 39,
+      "Schoenflies.Endgame": 28,
+      "Schoenflies.FaceCyclesProof": 42,
+      "Schoenflies.FiniteTransfer": 143,
+      "Schoenflies.FiniteTransferTarget": 146,
+      "Schoenflies.FiniteTransferTargetMesh": 19,
+      "Schoenflies.FreshDenseSelection": 43,
+      "Schoenflies.GeneratedStructure": 238,
+      "Schoenflies.Graph.Cycle": 43,
+      "Schoenflies.Graph.Degree": 45,
+      "Schoenflies.Graph.K33Land": 51,
+      "Schoenflies.Graph.OuterFace": 7,
+      "Schoenflies.Graph.PathGraph": 43,
+      "Schoenflies.Graph.Tree": 24,
+      "Schoenflies.GridAttach": 53,
+      "Schoenflies.InitialPair": 306,
+      "Schoenflies.InitialPairFixed": 103,
+      "Schoenflies.Inversion": 47,
+      "Schoenflies.LimitMap": 127,
+      "Schoenflies.LocallyPolygonal": 31,
+      "Schoenflies.MatchedSplit": 52,
+      "Schoenflies.ModelCurve": 56,
+      "Schoenflies.OuterChain": 70,
+      "Schoenflies.OverlayExtension": 18,
+      "Schoenflies.OverlayGraph": 43,
+      "Schoenflies.Parity": 94,
+      "Schoenflies.ParitySplitting": 63,
+      "Schoenflies.PolyArcRealize": 44,
+      "Schoenflies.PolyLocal": 32,
+      "Schoenflies.PrePolygonArc": 87,
+      "Schoenflies.QuantitativeForwardStages": 39,
+      "Schoenflies.QuantitativeRecursion": 46,
+      "Schoenflies.Realization": 117,
+      "Schoenflies.RealizeSplit": 88,
+      "Schoenflies.RealizeSubdiv": 132,
+      "Schoenflies.RefinementStars": 57,
+      "Schoenflies.SimpleArc": 28,
+      "Schoenflies.SkeletonAccess": 38,
+      "Schoenflies.SkeletonLocal": 41,
+      "Schoenflies.SkeletonSectors": 49,
+      "Schoenflies.SourceAttachment": 148,
+      "Schoenflies.SourceJoining": 101,
+      "Schoenflies.SourceOverlay": 88,
+      "Schoenflies.Square": 38,
+      "Schoenflies.SquareCycle": 78,
+      "Schoenflies.SquareMesh": 117,
+      "Schoenflies.SquareMeshClosed": 106,
+      "Schoenflies.SquareMeshConnected": 102,
+      "Schoenflies.SquareMeshFixed": 59,
+      "Schoenflies.SquareMover": 73,
+      "Schoenflies.Strip": 158,
+      "Schoenflies.StripLocal": 16,
+      "Schoenflies.Subarc": 38,
+      "Schoenflies.TargetOverlay": 88,
+      "Schoenflies.Jordan": 15
+    },
+    "roots": 4722,
+    "sample": [
+      "Schoenflies.accessCone",
+      "Schoenflies.StronglyAccessible.mono",
+      "Schoenflies.accessCone_subset_ball_self"
+    ],
+    "flagged": [],
+    "export": {
+      "rc": 0,
+      "seconds": 37.0
+    },
+    "export_bytes": 256169716,
+    "lean": {
+      "rc": 0,
+      "seconds": 124.87
+    },
+    "closure": 39332,
+    "nanoda": {
+      "rc": 0,
+      "seconds": 30.46
+    },
+    "nanoda_message": "axiom propext {a b : Prop} : Iff a b → Eq a b\n\naxiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {α : Sort u} : Nonempty α → α\n\nChecked 39332 declarations with no errors",
+    "passed": true,
+    "tree_rechecked": true,
+    "package": "schoenflies-lean",
+    "paths": [
+      "Schoenflies/Accessible.lean",
+      "Schoenflies/ArcCollars.lean",
+      "Schoenflies/ArcComplement.lean",
+      "Schoenflies/ArcComplementPrep.lean",
+      "Schoenflies/ArcMonotone.lean",
+      "Schoenflies/BoundaryAnchors.lean",
+      "Schoenflies/BoundaryContinuity2.lean",
+      "Schoenflies/BoundaryCycles.lean",
+      "Schoenflies/Bounded.lean",
+      "Schoenflies/CommonSubdivision.lean",
+      "Schoenflies/Concatenate.lean",
+      "Schoenflies/Direction.lean",
+      "Schoenflies/Endgame.lean",
+      "Schoenflies/FaceCyclesProof.lean",
+      "Schoenflies/FiniteTransfer.lean",
+      "Schoenflies/FiniteTransferTarget.lean",
+      "Schoenflies/FiniteTransferTargetMesh.lean",
+      "Schoenflies/FreshDenseSelection.lean",
+      "Schoenflies/GeneratedStructure.lean",
+      "Schoenflies/Graph/Cycle.lean",
+      "Schoenflies/Graph/Degree.lean",
+      "Schoenflies/Graph/K33Land.lean",
+      "Schoenflies/Graph/OuterFace.lean",
+      "Schoenflies/Graph/PathGraph.lean",
+      "Schoenflies/Graph/Tree.lean",
+      "Schoenflies/GridAttach.lean",
+      "Schoenflies/InitialPair.lean",
+      "Schoenflies/InitialPairFixed.lean",
+      "Schoenflies/Inversion.lean",
+      "Schoenflies/LimitMap.lean",
+      "Schoenflies/LocallyPolygonal.lean",
+      "Schoenflies/MatchedSplit.lean",
+      "Schoenflies/ModelCurve.lean",
+      "Schoenflies/OuterChain.lean",
+      "Schoenflies/OverlayExtension.lean",
+      "Schoenflies/OverlayGraph.lean",
+      "Schoenflies/Parity.lean",
+      "Schoenflies/ParitySplitting.lean",
+      "Schoenflies/PolyArcRealize.lean",
+      "Schoenflies/PolyLocal.lean",
+      "Schoenflies/PrePolygonArc.lean",
+      "Schoenflies/QuantitativeForwardStages.lean",
+      "Schoenflies/QuantitativeRecursion.lean",
+      "Schoenflies/Realization.lean",
+      "Schoenflies/RealizeSplit.lean",
+      "Schoenflies/RealizeSubdiv.lean",
+      "Schoenflies/RefinementStars.lean",
+      "Schoenflies/SimpleArc.lean",
+      "Schoenflies/SkeletonAccess.lean",
+      "Schoenflies/SkeletonLocal.lean",
+      "Schoenflies/SkeletonSectors.lean",
+      "Schoenflies/SourceAttachment.lean",
+      "Schoenflies/SourceJoining.lean",
+      "Schoenflies/SourceOverlay.lean",
+      "Schoenflies/Square.lean",
+      "Schoenflies/SquareCycle.lean",
+      "Schoenflies/SquareMesh.lean",
+      "Schoenflies/SquareMeshClosed.lean",
+      "Schoenflies/SquareMeshConnected.lean",
+      "Schoenflies/SquareMeshFixed.lean",
+      "Schoenflies/SquareMover.lean",
+      "Schoenflies/Strip.lean",
+      "Schoenflies/StripLocal.lean",
+      "Schoenflies/Subarc.lean",
+      "Schoenflies/TargetOverlay.lean",
+      "Schoenflies/Jordan.lean"
+    ]
+  }
+}

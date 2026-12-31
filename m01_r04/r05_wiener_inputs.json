@@ -1,0 +1,27 @@
+{
+  "Wiener": {
+    "package": "PrimeNumberTheoremAnd",
+    "original": "PrimeNumberTheoremAnd/Wiener.lean",
+    "headers": [
+      [
+        "def chebyWith (C : ℝ) (f : ℕ → ℂ) : Prop := ∀ n, cumsum (‖f ·‖) n ≤ C * n",
+        "def chebyWith (C : ℝ) (f : ℕ → ℂ) : Prop := ∀ n, cumsum (‖f ·‖) n ≤ C * n"
+      ],
+      [
+        "def cheby (f : ℕ → ℂ) : Prop := ∃ C, chebyWith C f",
+        "def cheby (f : ℕ → ℂ) : Prop := ∃ C, chebyWith C f"
+      ],
+      [
+        "lemma cheby.bigO (h : cheby f) : cumsum (‖f ·‖) =O[atTop] ((↑) : ℕ → ℝ)",
+        "theorem cheby.bigO (h : (∃ C : ℝ, ∀ n : ℕ, cumsum (fun k : ℕ ↦ ‖(f k : ℂ)‖) n ≤ C * n)) :\n    cumsum (‖f ·‖) =O[atTop] ((↑) : ℕ → ℝ)"
+      ]
+    ],
+    "bridge": "import PrimeNumberTheoremAnd.Wiener\nimport PrimeNumberTheoremAnd.Erdos970.Wiener\n\nset_option autoImplicit false\nopen Filter\nnamespace M01Import\ndef chebyWith (C : ℝ) (f : ℕ → ℂ) : Prop := ∀ n, cumsum (‖f ·‖) n ≤ C * n\ndef cheby (f : ℕ → ℂ) : Prop := ∃ C, chebyWith C f\nvariable {f : ℕ → ℂ}\ntheorem m01_with (C : ℝ) : chebyWith C f = Erdos970.chebyWith C f := by\n  rfl\ntheorem m01_exists : cheby f = Erdos970.cheby f := by\n  rfl\ntheorem m01_bigO (h : cheby f) : cumsum (‖f ·‖) =O[atTop] ((↑) : ℕ → ℝ) := by\n  exact _root_.cheby.bigO (f := f) h\nend M01Import\n",
+    "challenge": "import PrimeNumberTheoremAnd.Wiener\nimport PrimeNumberTheoremAnd.Erdos970.Wiener\n\nset_option autoImplicit false\nopen Filter\nnamespace M01Import\ndef chebyWith (C : ℝ) (f : ℕ → ℂ) : Prop := ∀ n, cumsum (‖f ·‖) n ≤ C * n\ndef cheby (f : ℕ → ℂ) : Prop := ∃ C, chebyWith C f\nvariable {f : ℕ → ℂ}\ntheorem m01_with (C : ℝ) : chebyWith C f = Erdos970.chebyWith C f := by\n  sorry\ntheorem m01_exists : cheby f = Erdos970.cheby f := by\n  sorry\ntheorem m01_bigO (h : cheby f) : cumsum (‖f ·‖) =O[atTop] ((↑) : ℕ → ℝ) := by\n  sorry\nend M01Import\n",
+    "theorems": [
+      "M01Import.m01_with",
+      "M01Import.m01_exists",
+      "M01Import.m01_bigO"
+    ]
+  }
+}

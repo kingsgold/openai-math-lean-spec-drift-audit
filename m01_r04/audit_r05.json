@@ -1,0 +1,122 @@
+{
+  "scope": "five R02 signatures, two Carleson imports and three newly public ClassFieldTheory opaques; two-import Wiener supplement: two predicate equalities and a big-O caller",
+  "sessions": [
+    {
+      "id": "M01_R05_b",
+      "started": "2026-12-29T11:48:51+00:00",
+      "ended": "2026-12-29T13:18:05+00:00",
+      "wall_s": 5354.09,
+      "released": true
+    },
+    {
+      "id": "M01_R05_c",
+      "started": "2026-12-29T13:21:20+00:00",
+      "ended": "2026-12-29T13:35:47+00:00",
+      "wall_s": 866.96,
+      "released": true
+    }
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "passed": {
+    "Ord": {
+      "batch": "M01_R05_b",
+      "names": [
+        "HasseWeil.m01_ord"
+      ],
+      "seconds": 61.23,
+      "header_equal_ignoring_whitespace": [
+        true
+      ]
+    },
+    "Herbrand": {
+      "batch": "M01_R05_b",
+      "names": [
+        "CyclicCohomology.ProfiniteCohomology.Herbrand.m01_h0",
+        "CyclicCohomology.ProfiniteCohomology.Herbrand.m01_hminus"
+      ],
+      "seconds": 43.34,
+      "header_equal_ignoring_whitespace": [
+        false,
+        false
+      ],
+      "legacy_tactic_rc": 0
+    },
+    "Limit": {
+      "batch": "M01_R05_b",
+      "names": [
+        "GeneratesNS.m01_limit"
+      ],
+      "seconds": 489.04,
+      "header_equal_ignoring_whitespace": [
+        true
+      ]
+    },
+    "Cheby": {
+      "batch": "M01_R05_b",
+      "names": [
+        "M01Legacy.m01_cheby"
+      ],
+      "seconds": 113.38,
+      "header_equal_ignoring_whitespace": [
+        false
+      ],
+      "api": {
+        "vonMangoldt_cheby": "resolved",
+        "cheby": "unknown",
+        "chebyWith": "unknown",
+        "Erdos970.cheby": "unknown"
+      }
+    },
+    "Moved": {
+      "batch": "M01_R05_b",
+      "names": [
+        "m01_ciSup",
+        "m01_ciSup_exists"
+      ],
+      "seconds": 35.66
+    },
+    "Visibility": {
+      "batch": "M01_R05_b",
+      "names": [
+        "GlobalClassFieldTheory.Reciprocity.m01_import_0",
+        "GlobalClassFieldTheory.Reciprocity.m01_import_1",
+        "GlobalClassFieldTheory.Reciprocity.m01_import_2"
+      ],
+      "seconds": 3739.92,
+      "header_equal_ignoring_whitespace": [
+        false,
+        false,
+        false
+      ]
+    },
+    "Wiener": {
+      "batch": "M01_R05_c",
+      "names": [
+        "M01Import.m01_with",
+        "M01Import.m01_exists",
+        "M01Import.m01_bigO"
+      ],
+      "seconds": 100.67,
+      "header_equal_ignoring_whitespace": [
+        true,
+        true,
+        false
+      ],
+      "api": {
+        "cheby": "unknown",
+        "chebyWith": "unknown",
+        "cheby.bigO": "resolved",
+        "Erdos970.cheby": "resolved",
+        "Erdos970.chebyWith": "resolved"
+      }
+    }
+  },
+  "remaining": [],
+  "theorems": 13,
+  "submitted": false,
+  "auto_submit": false
+}

@@ -1,0 +1,88 @@
+{
+  "slug": "m01-openai-math-spec-drift-audit",
+  "batch": 3,
+  "action": "NEW_REPO",
+  "repo": "kingsgold/openai-math-lean-spec-drift-audit",
+  "version": "1.0.0",
+  "author": "Zining Li",
+  "source_audits": [
+    {
+      "file": "audit_r04.json",
+      "passed": true,
+      "info": "24/24"
+    },
+    {
+      "file": "audit_r05.json",
+      "passed": true,
+      "info": "7 groups"
+    }
+  ],
+  "source_audits_passed": true,
+  "all_passed": true,
+  "copied_files": 20,
+  "skipped_count": 15,
+  "skipped_sample": [
+    [
+      "m01_r04/M01_R04_a.usage.json",
+      "privacy:tool_colab_wrap"
+    ],
+    [
+      "m01_r04/M01_R04_b.usage.json",
+      "privacy:tool_colab_wrap"
+    ],
+    [
+      "m01_r04/M01_R04_c.usage.json",
+      "privacy:tool_colab_wrap"
+    ],
+    [
+      "m01_r04/M01_R04_d.usage.json",
+      "privacy:tool_colab_wrap"
+    ],
+    [
+      "m01_r04/M01_R04_e.usage.json",
+      "privacy:tool_colab_wrap"
+    ],
+    [
+      "m01_r04/M01_R04_f.usage.json",
+      "privacy:tool_colab_wrap"
+    ],
+    [
+      "m01_r04/M01_R04_g.usage.json",
+      "privacy:tool_colab_wrap"
+    ],
+    [
+      "m01_r04/M01_R04_i.usage.json",
+      "privacy:tool_colab_wrap"
+    ],
+    [
+      "m01_r04/M01_R04_j.usage.json",
+      "privacy:tool_colab_wrap"
+    ],
+    [
+      "m01_r04/M01_R04_k.usage.json",
+      "privacy:tool_colab_wrap"
+    ],
+    [
+      "m01_r04/M01_R05_b.usage.json",
+      "privacy:tool_colab_wrap"
+    ],
+    [
+      "m01_r04/M01_R05_c.usage.json",
+      "privacy:tool_colab_wrap"
+    ]
+  ],
+  "py_syntax_errors": [],
+  "json_errors": [],
+  "scan": {
+    "file_count": 23,
+    "total_bytes": 455914,
+    "lean_files": 0,
+    "privacy_hits": [],
+    "binary_hits": [],
+    "lean_hits": []
+  },
+  "replay": {
+    "status": "SYNTAX_AND_JSON_PASS",
+    "detail": "py_checked=6 err=0, json_checked=14 err=0; upstream cold audit receipts all_passed=True."
+  }
+}

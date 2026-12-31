@@ -1,0 +1,342 @@
+{
+  "run": {
+    "audit_id": "M01_R04_c",
+    "agent": "sci-m01-math-astra",
+    "started": "2026-12-29T03:37:54+00:00",
+    "pins": {
+      "openai/math": "0364b3e06d1c",
+      "leanprover/comparator": "d03acab154d2",
+      "ammkrn/nanoda_lib": "7aa17cf6d5ac",
+      "Zouuup/landrun": "69e763080fda"
+    },
+    "system": "Linux",
+    "kernel": "6.6.159+",
+    "arch": "x86_64",
+    "ram_gib": 50.99,
+    "vcpu": 8,
+    "uid": 65534,
+    "free_gib": 225.7,
+    "wall_limit_s": 21000,
+    "max_map_count": 65530,
+    "glibc": "glibc.malloc.mmap_max=0:glibc.malloc.arena_max=1"
+  },
+  "plan": {
+    "id": "M01_R04_c",
+    "order": [
+      "oka",
+      "ClassFieldTheory",
+      "AINTLIB"
+    ],
+    "sources": {
+      "AINTLIB": 156,
+      "AbsorptionCutoff": 2,
+      "ClassFieldTheory": 79,
+      "HexBareiss": 1,
+      "PrimeNumberTheoremAnd": 52,
+      "SphereEversion": 0,
+      "StrongPNT": 8,
+      "Zeta3Irrational": 9,
+      "belyi": 12,
+      "carleson": 27,
+      "complexitylib": 2,
+      "cslib": 1,
+      "elliptic-curves": 19,
+      "fixed-point-theorems": 5,
+      "formal-schemes": 2,
+      "genl": 0,
+      "gromov": 60,
+      "heights": 14,
+      "iut": 26,
+      "lemmata": 21,
+      "oka": 84,
+      "orbicurve-cores": 23,
+      "pi1": 16,
+      "rellich-kondrachov": 15,
+      "schoenflies-lean": 66,
+      "tate-curves-theta": 0,
+      "tempered-fundamental-groups": 3
+    },
+    "wall": 21000,
+    "account": "0780",
+    "auto_submit": false,
+    "submitted": false,
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ]
+  },
+  "tools": {
+    "lean": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413…, Release)",
+    "lake": "Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)",
+    "prebuilt": true,
+    "exporter": "076e8e57707e",
+    "comparator_build": {
+      "rc": 0,
+      "seconds": 11.41
+    },
+    "nanoda_build": {
+      "rc": 0,
+      "seconds": 29.6
+    },
+    "landrun_build": {
+      "rc": 0,
+      "seconds": 14.82
+    },
+    "rust": "rustc 1.101.0 (4fe83d837 2026-12-22)",
+    "go": "warning: both GOPATH and GOROOT are the same directory (/content/m01-e8c7t4am/go); see https://go.dev/wiki/InstallTroubleshooting\ngo version go1.26.0 linux/amd64"
+  },
+  "driver_compile": {
+    "rc": 0,
+    "seconds": 1.99
+  },
+  "controls": {
+    "positive": {
+      "rc": 0,
+      "seconds": 5.95,
+      "config": {
+        "challenge_module": "Challenge",
+        "theorem_names": [
+          "r03_test"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "solution_module": "TrueProof",
+        "enable_nanoda": true
+      },
+      "events": [
+        "Building Challenge",
+        "Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, r03_test, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge",
+        "Building TrueProof",
+        "Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, r03_test, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from TrueProof",
+        "Running nanoda kernel on solution",
+        "nanoda kernel accepts the solution",
+        "Running Lean default kernel on solution.",
+        "Lean default kernel accepts the solution",
+        "Your solution is okay!"
+      ],
+      "passed": true
+    },
+    "negative": {
+      "rc": 1,
+      "seconds": 5.86,
+      "diagnostic": "iOutParam, outParam] from Challenge\nBuilding BadProof\n[landrun:warn] 2026/12/29 03:43:12 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)\n[landrun:warn] 2026/12/29 03:43:12 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)\n[landrun:warn] 2026/12/29 03:43:12 Landlock is not available on this kernel: the sandbox is disabled entirely\n⚠ [2/3] Built BadProof (374ms)\nwarning: BadProof.lean:1:8: declaration uses `sorry`\nBuild completed successfully (3 jobs).\n[landrun:warn] 2026/12/29 03:43:13 not enforced: filesystem restrictions needs ABI v1 (kernel has v0)\n[landrun:warn] 2026/12/29 03:43:13 not enforced: --rw/--rwx on a directory (rename/link across directories) needs ABI v2 (kernel has v0)\n[landrun:warn] 2026/12/29 03:43:13 Landlock is not available on this kernel: the sandbox is disabled entirely\nExporting #[Quot, Quot.mk, Quot.lift, Quot.ind, r03_test, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from BadProof\nuncaught exception: Illegal axiom detected: 'sorryAx'",
+      "config": {
+        "challenge_module": "Challenge",
+        "theorem_names": [
+          "r03_test"
+        ],
+        "permitted_axioms": [
+          "propext",
+          "Quot.sound",
+          "Classical.choice"
+        ],
+        "solution_module": "BadProof",
+        "enable_nanoda": true
+      },
+      "events": [
+        "Building Challenge",
+        "Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, r03_test, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge",
+        "Building BadProof",
+        "Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, r03_test, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from BadProof",
+        "uncaught exception: Illegal axiom detected: 'sorryAx'"
+      ],
+      "passed": false
+    },
+    "caught_sorryAx": true
+  },
+  "patches": {
+    "AINTLIB": {
+      "pin": "160e446617a2",
+      "bytes": 1332380,
+      "forward": true,
+      "files": 158,
+      "lean_sources": 156
+    },
+    "AbsorptionCutoff": {
+      "pin": "41c45c6d72e9",
+      "bytes": 5131,
+      "forward": true,
+      "files": 4,
+      "lean_sources": 2
+    },
+    "ClassFieldTheory": {
+      "pin": "2eb22d6485af",
+      "bytes": 1319804,
+      "forward": true,
+      "files": 81,
+      "lean_sources": 79
+    },
+    "HexBareiss": {
+      "pin": "fea7d537c145",
+      "bytes": 6838,
+      "forward": true,
+      "files": 1,
+      "lean_sources": 1
+    },
+    "PrimeNumberTheoremAnd": {
+      "pin": "c39a751132c8",
+      "bytes": 1993197,
+      "forward": true,
+      "files": 55,
+      "lean_sources": 52
+    },
+    "SphereEversion": {
+      "pin": "9c53f91e2a28",
+      "bytes": 539,
+      "forward": true,
+      "files": 2,
+      "lean_sources": 0
+    },
+    "StrongPNT": {
+      "pin": "2f5835c32231",
+      "bytes": 1248207,
+      "forward": true,
+      "files": 10,
+      "lean_sources": 8
+    },
+    "Zeta3Irrational": {
+      "pin": "e8785315a01c",
+      "bytes": 169130,
+      "forward": true,
+      "files": 11,
+      "lean_sources": 9
+    },
+    "belyi": {
+      "pin": "9ce4d3f793d3",
+      "bytes": 18708,
+      "forward": true,
+      "files": 15,
+      "lean_sources": 12
+    },
+    "carleson": {
+      "pin": "306ae5b29300",
+      "bytes": 233447,
+      "forward": true,
+      "files": 29,
+      "lean_sources": 27
+    },
+    "complexitylib": {
+      "pin": "242879e6913c",
+      "bytes": 2163,
+      "forward": true,
+      "files": 3,
+      "lean_sources": 2
+    },
+    "cslib": {
+      "pin": "254e30e6d429",
+      "bytes": 1136,
+      "forward": true,
+      "files": 1,
+      "lean_sources": 1
+    },
+    "elliptic-curves": {
+      "pin": "bebec3fc9f26",
+      "bytes": 37979,
+      "forward": true,
+      "files": 22,
+      "lean_sources": 19
+    },
+    "fixed-point-theorems": {
+      "pin": "770940ddf987",
+      "bytes": 23143,
+      "forward": true,
+      "files": 7,
+      "lean_sources": 5
+    },
+    "formal-schemes": {
+      "pin": "51aa93507953",
+      "bytes": 7995,
+      "forward": true,
+      "files": 5,
+      "lean_sources": 2
+    },
+    "genl": {
+      "pin": "ea2846c877d1",
+      "bytes": 6516,
+      "forward": true,
+      "files": 3,
+      "lean_sources": 0
+    },
+    "gromov": {
+      "pin": "8db79f13cf21",
+      "bytes": 679242,
+      "forward": true,
+      "files": 63,
+      "lean_sources": 60
+    },
+    "heights": {
+      "pin": "721496ca4c15",
+      "bytes": 22638,
+      "forward": true,
+      "files": 17,
+      "lean_sources": 14
+    },
+    "iut": {
+      "pin": "d9465c111ec4",
+      "bytes": 55593,
+      "forward": true,
+      "files": 29,
+      "lean_sources": 26
+    },
+    "lemmata": {
+      "pin": "a2dd430f283f",
+      "bytes": 32983,
+      "forward": true,
+      "files": 21,
+      "lean_sources": 21
+    },
+    "oka": {
+      "pin": "75dcdc3faadd",
+      "bytes": 117028,
+      "forward": true,
+      "files": 87,
+      "lean_sources": 84
+    },
+    "orbicurve-cores": {
+      "pin": "61616dcd77fb",
+      "bytes": 37139,
+      "forward": true,
+      "files": 26,
+      "lean_sources": 23
+    },
+    "pi1": {
+      "pin": "ca7def953193",
+      "bytes": 21899,
+      "forward": true,
+      "files": 19,
+      "lean_sources": 16
+    },
+    "rellich-kondrachov": {
+      "pin": "70f85d4c1bf9",
+      "bytes": 147331,
+      "forward": true,
+      "files": 15,
+      "lean_sources": 15
+    },
+    "schoenflies-lean": {
+      "pin": "05a43d29cde0",
+      "bytes": 126127,
+      "forward": true,
+      "files": 68,
+      "lean_sources": 66
+    },
+    "tate-curves-theta": {
+      "pin": "ca6c2279d3ce",
+      "bytes": 4905,
+      "forward": true,
+      "files": 3,
+      "lean_sources": 0
+    },
+    "tempered-fundamental-groups": {
+      "pin": "2006651f52b7",
+      "bytes": 11824,
+      "forward": true,
+      "files": 6,
+      "lean_sources": 3
+    }
+  }
+}

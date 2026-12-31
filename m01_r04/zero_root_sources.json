@@ -1,0 +1,243 @@
+{
+  "StrongPNT.Erdos970": {
+    "package": "StrongPNT",
+    "file": "StrongPNT/Erdos970.lean",
+    "added": true,
+    "imports": 1,
+    "other_commands": {},
+    "prior_declaration_names": [],
+    "unexplained": []
+  },
+  "Zeta3Irrational": {
+    "package": "Zeta3Irrational",
+    "file": "Zeta3Irrational.lean",
+    "added": false,
+    "imports": 8,
+    "other_commands": {},
+    "prior_declaration_names": [],
+    "unexplained": []
+  },
+  "Carleson.ToMathlib.Order.ConditionallyCompleteLattice.Indexed": {
+    "package": "carleson",
+    "file": "Carleson/ToMathlib/Order/ConditionallyCompleteLattice/Indexed.lean",
+    "added": false,
+    "imports": 1,
+    "other_commands": {},
+    "prior_declaration_names": [
+      "ciSup₂_le'",
+      "exists_lt_of_lt_ciSup₂'"
+    ],
+    "unexplained": [],
+    "mathlib": {
+      "import": "Mathlib.Order.ConditionallyCompleteLattice.Indexed",
+      "pin": "d13f23b723b8",
+      "comparison": "comments and outer line whitespace stripped",
+      "scope": "two theorem blocks; lambda arrow normalized; ambient variables not compared",
+      "lines": 6
+    }
+  },
+  "PrimeNumberTheoremAnd.Catalan": {
+    "package": "PrimeNumberTheoremAnd",
+    "file": "PrimeNumberTheoremAnd/Catalan.lean",
+    "added": true,
+    "imports": 1,
+    "other_commands": {},
+    "prior_declaration_names": [],
+    "unexplained": []
+  },
+  "PrimeNumberTheoremAnd.Erdos970": {
+    "package": "PrimeNumberTheoremAnd",
+    "file": "PrimeNumberTheoremAnd/Erdos970.lean",
+    "added": true,
+    "imports": 19,
+    "other_commands": {},
+    "prior_declaration_names": [],
+    "unexplained": []
+  },
+  "PrimeNumberTheoremAnd.SiegelZeros.HadamardSupport": {
+    "package": "PrimeNumberTheoremAnd",
+    "file": "PrimeNumberTheoremAnd/SiegelZeros/HadamardSupport.lean",
+    "added": true,
+    "imports": 1,
+    "other_commands": {},
+    "prior_declaration_names": [],
+    "unexplained": []
+  },
+  "PrimeNumberTheoremAnd.ZetaFive": {
+    "package": "PrimeNumberTheoremAnd",
+    "file": "PrimeNumberTheoremAnd/ZetaFive.lean",
+    "added": true,
+    "imports": 5,
+    "other_commands": {},
+    "prior_declaration_names": [],
+    "unexplained": []
+  },
+  "Gromov.Laplace": {
+    "package": "gromov",
+    "file": "Gromov/Laplace.lean",
+    "added": false,
+    "imports": 12,
+    "other_commands": {
+      "module": 1,
+      "public": 1,
+      "set_option": 2,
+      "open": 7,
+      "namespace": 1,
+      "variable": 1,
+      "include": 1,
+      "end": 1
+    },
+    "prior_declaration_names": [],
+    "unexplained": []
+  },
+  "ClassFieldTheory.GlobalClassFieldTheory.Reciprocity.LocalGlobalArtinCompatibility.FinitePadicAuxiliaryField": {
+    "package": "ClassFieldTheory",
+    "file": "Lean4/ClassFieldTheory/GlobalClassFieldTheory/Reciprocity/LocalGlobalArtinCompatibility/FinitePadicAuxiliaryField.lean",
+    "added": false,
+    "imports": 1,
+    "other_commands": {},
+    "prior_declaration_names": [
+      "numberFieldTowerFinitePadicCyclicFixedField",
+      "numberFieldTowerFinitePadicCyclicFixedField_finiteDimensional",
+      "numberFieldTowerBaseField_le_finitePadicCyclicFixedField",
+      "numberFieldTowerFinitePadicAuxiliaryBaseEmbedding",
+      "numberFieldTowerFinitePadicAuxiliaryBaseEmbedding_coe",
+      "numberFieldTowerTopField_mem_finitePadicAuxiliaryTopField",
+      "numberFieldTowerFinitePadicAuxiliaryTopEmbedding",
+      "numberFieldTowerFinitePadicAuxiliaryTopEmbedding_coe",
+      "numberFieldTowerFinitePadicAuxiliaryEmbedding_algebraMap",
+      "numberFieldTowerFinitePadicAuxiliaryBase_isGalois",
+      "numberFieldTowerFinitePadicAuxiliarySubgroupLift",
+      "numberFieldTowerFinitePadicAuxiliaryAutomorphism",
+      "numberFieldTowerFinitePadicAuxiliaryAutomorphism_apply_val",
+      "numberFieldTowerFinitePadicAuxiliaryAutomorphism_restriction",
+      "numberFieldTowerFinitePadicAuxiliaryBasePlaceExtension",
+      "numberFieldTowerFinitePadicAuxiliaryTopPlaceExtension",
+      "numberFieldTowerFinitePadicAuxiliaryTopPlace_below",
+      "numberFieldTowerFinitePadicAuxiliaryTopPlace_automorphism_apply",
+      "numberFieldTowerFinitePadicAuxiliaryAutomorphism_mem_topPlaceDecomposition",
+      "numberFieldTowerFinitePadicAuxiliaryTopDecompositionGroup_eq_chosen",
+      "globalNormResidueMonoidHomOfEmbedding_norm_restriction_apply",
+      "numberFieldTowerFinitePadicAuxiliaryLocalGlobalRepresentative",
+      "exists_numberFieldTowerFinitePadicLift_of_finitePlace",
+      "numberFieldTowerFiniteQuotientCoordinate_generates_of_galoisGenerator",
+      "numberFieldTowerFinitePadicCyclicPreimage_sup_extensionSubgroup_eq_top",
+      "numberFieldTowerFinitePadicCyclicFixedSubgroup_sup_topSubgroup",
+      "numberFieldTowerFinitePadicCyclicFixedField_inf_topField",
+      "numberFieldTowerTopField_le_finitePadicCyclicFixedField_sup_padicCyclotomicField",
+      "exists_finitePlaceCyclotomicAuxiliaryFixedField",
+      "exists_finitePlacePrimaryCyclotomicAuxiliaryFixedField"
+    ],
+    "unexplained": [],
+    "split": {
+      "import_chain": [
+        "FinitePadicAuxiliaryFieldExistence",
+        "FinitePadicAuxiliaryFieldFixedFields",
+        "FinitePadicAuxiliaryFieldNormRestriction",
+        "FinitePadicAuxiliaryFieldAutomorphisms",
+        "FinitePadicAuxiliaryFieldBase"
+      ],
+      "by_module": {
+        "FinitePadicAuxiliaryFieldExistence": {
+          "named_blocks": 2,
+          "export_roots": 3
+        },
+        "FinitePadicAuxiliaryFieldFixedFields": {
+          "named_blocks": 5,
+          "export_roots": 6
+        },
+        "FinitePadicAuxiliaryFieldNormRestriction": {
+          "named_blocks": 3,
+          "export_roots": 2
+        },
+        "FinitePadicAuxiliaryFieldAutomorphisms": {
+          "named_blocks": 10,
+          "export_roots": 8
+        },
+        "FinitePadicAuxiliaryFieldBase": {
+          "named_blocks": 10,
+          "export_roots": 21
+        }
+      },
+      "visibility": {
+        "numberFieldTowerFinitePadicAuxiliaryTopPlace_automorphism_apply": {
+          "module": "FinitePadicAuxiliaryFieldAutomorphisms",
+          "kind": "opaque",
+          "from": "private",
+          "to": "public"
+        },
+        "numberFieldTowerFinitePadicAuxiliaryAutomorphism_mem_topPlaceDecomposition": {
+          "module": "FinitePadicAuxiliaryFieldAutomorphisms",
+          "kind": "opaque",
+          "from": "private",
+          "to": "public"
+        },
+        "numberFieldTowerFinitePadicAuxiliaryTopDecompositionGroup_eq_chosen": {
+          "module": "FinitePadicAuxiliaryFieldAutomorphisms",
+          "kind": "opaque",
+          "from": "private",
+          "to": "public"
+        }
+      },
+      "comparison": "same kind and same trimmed block after name up to next unindented line; excludes instances, attributes, imports and elaboration"
+    }
+  },
+  "Oka.Algebra.Category.ModuleCat.Presheaf.Submodule": {
+    "package": "oka",
+    "file": "Oka/Algebra/Category/ModuleCat/Presheaf/Submodule.lean",
+    "added": false,
+    "imports": 2,
+    "other_commands": {
+      "module": 1
+    },
+    "prior_declaration_names": [
+      "toSubfunctor",
+      "mem_toSubfunctor_obj"
+    ],
+    "unexplained": [],
+    "mathlib": {
+      "import": "Mathlib.Algebra.Category.ModuleCat.Presheaf.Submodule",
+      "pin": "d13f23b723b8",
+      "comparison": "comments and outer line whitespace stripped",
+      "scope": "toSubfunctor through mem_toSubfunctor_obj; surrounding lines in order",
+      "lines": 6
+    }
+  },
+  "Oka.Algebra.Category.ModuleCat.Sheaf.Submodule": {
+    "package": "oka",
+    "file": "Oka/Algebra/Category/ModuleCat/Sheaf/Submodule.lean",
+    "added": false,
+    "imports": 2,
+    "other_commands": {
+      "module": 1
+    },
+    "prior_declaration_names": [
+      "ext",
+      "toSheafOfModules",
+      "ι",
+      "ι_val",
+      "le_iff",
+      "toSubmodule_sInf",
+      "toSubmodule_iInf",
+      "toSubmodule_inf"
+    ],
+    "unexplained": [],
+    "mathlib": {
+      "import": "Mathlib.Algebra.Category.ModuleCat.Sheaf.Submodule",
+      "pin": "d13f23b723b8",
+      "comparison": "comments and outer line whitespace stripped",
+      "scope": "complete file except imports",
+      "lines": 76
+    }
+  },
+  "HasseWeil.Foundation.WronskianAux.CNorm": {
+    "package": "AINTLIB",
+    "file": "projects/HasseWeil/HasseWeil/Foundation/WronskianAux/CNorm.lean",
+    "added": false,
+    "imports": 1,
+    "other_commands": {},
+    "prior_declaration_names": [],
+    "unexplained": [],
+    "unchanged_import": "import Mathlib.Algebra.Polynomial.Basic"
+  }
+}

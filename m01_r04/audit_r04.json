@@ -1,0 +1,572 @@
+{
+  "audit": "M01-R04",
+  "scope": "dependency patch public theorem and definition roots only",
+  "dependency_pins": 59,
+  "patches": 27,
+  "r02_targets": [
+    "HasseWeil.Ring.ord_finset_prod",
+    "CyclicCohomology.ProfiniteCohomology.Herbrand.rightRegularFunctionHerbrandH0",
+    "CyclicCohomology.ProfiniteCohomology.Herbrand.rightRegularFunctionHerbrandHMinusOne",
+    "GeneratesNS.F_n_conv_mu_lim",
+    "vonMangoldt_cheby"
+  ],
+  "zero_root_modules": 12,
+  "closure_counts_include_overlap": true,
+  "upstream_separate": "OPENAI_MATH_SPEC_DRIFT_AUDIT_R03.md",
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "package_passes": 24,
+  "package_total": 24,
+  "remaining": [],
+  "source_files": 703,
+  "totals": {
+    "files": 703,
+    "roots": 23078,
+    "lean_constants": 1481384,
+    "nanoda_declarations": 1481384,
+    "export_bytes": 13127493231
+  },
+  "sessions": [
+    {
+      "id": "M01_R04_a",
+      "started": "2026-12-28T23:04:12+00:00",
+      "ended": null,
+      "ram_gib": 50.99,
+      "standard_cpu": false,
+      "wall_s": null,
+      "released": true,
+      "largest_child_maxrss_kib": null
+    },
+    {
+      "id": "M01_R04_i",
+      "started": "2026-12-29T04:03:15+00:00",
+      "ended": "2026-12-29T07:43:15+00:00",
+      "ram_gib": 50.99,
+      "standard_cpu": false,
+      "wall_s": 13200.05,
+      "released": true,
+      "largest_child_maxrss_kib": null
+    },
+    {
+      "id": "M01_R04_j",
+      "started": "2026-12-29T07:44:52+00:00",
+      "ended": "2026-12-29T10:54:55+00:00",
+      "ram_gib": 50.99,
+      "standard_cpu": false,
+      "wall_s": 11402.75,
+      "released": true,
+      "largest_child_maxrss_kib": 8671324
+    },
+    {
+      "id": "M01_R04_k",
+      "started": "2026-12-29T10:55:59+00:00",
+      "ended": "2026-12-29T11:43:46+00:00",
+      "ram_gib": 50.99,
+      "standard_cpu": false,
+      "wall_s": 2866.6,
+      "released": true,
+      "largest_child_maxrss_kib": 8461580
+    }
+  ],
+  "attempts": {
+    "HexBareiss": [
+      {
+        "run": "M01_R04_a",
+        "passed": true
+      }
+    ],
+    "lemmata": [
+      {
+        "run": "M01_R04_a",
+        "passed": true
+      }
+    ],
+    "cslib": [
+      {
+        "run": "M01_R04_a",
+        "passed": true
+      }
+    ],
+    "AbsorptionCutoff": [
+      {
+        "run": "M01_R04_a",
+        "passed": true
+      }
+    ],
+    "complexitylib": [
+      {
+        "run": "M01_R04_a",
+        "passed": true
+      }
+    ],
+    "formal-schemes": [
+      {
+        "run": "M01_R04_a",
+        "passed": true
+      }
+    ],
+    "tempered-fundamental-groups": [
+      {
+        "run": "M01_R04_a",
+        "passed": true
+      }
+    ],
+    "fixed-point-theorems": [
+      {
+        "run": "M01_R04_a",
+        "passed": true
+      }
+    ],
+    "StrongPNT": [
+      {
+        "run": "M01_R04_a",
+        "passed": true
+      }
+    ],
+    "Zeta3Irrational": [
+      {
+        "run": "M01_R04_a",
+        "passed": true
+      }
+    ],
+    "belyi": [
+      {
+        "run": "M01_R04_a",
+        "passed": true
+      }
+    ],
+    "heights": [
+      {
+        "run": "M01_R04_a",
+        "passed": true
+      }
+    ],
+    "rellich-kondrachov": [
+      {
+        "run": "M01_R04_a",
+        "passed": true
+      }
+    ],
+    "pi1": [
+      {
+        "run": "M01_R04_a",
+        "passed": true
+      }
+    ],
+    "elliptic-curves": [
+      {
+        "run": "M01_R04_a",
+        "passed": true
+      }
+    ],
+    "orbicurve-cores": [
+      {
+        "run": "M01_R04_a",
+        "passed": true
+      }
+    ],
+    "iut": [
+      {
+        "run": "M01_R04_a",
+        "passed": true
+      }
+    ],
+    "carleson": [
+      {
+        "run": "M01_R04_a",
+        "passed": true
+      }
+    ],
+    "PrimeNumberTheoremAnd": [
+      {
+        "run": "M01_R04_a",
+        "passed": true
+      }
+    ],
+    "gromov": [
+      {
+        "run": "M01_R04_a",
+        "passed": true
+      }
+    ],
+    "schoenflies-lean": [
+      {
+        "run": "M01_R04_a",
+        "passed": true
+      }
+    ],
+    "ClassFieldTheory": [
+      {
+        "run": "M01_R04_i",
+        "passed": true
+      }
+    ],
+    "oka": [
+      {
+        "run": "M01_R04_i",
+        "passed": false
+      },
+      {
+        "run": "M01_R04_j",
+        "passed": true
+      }
+    ],
+    "AINTLIB": [
+      {
+        "run": "M01_R04_k",
+        "passed": true
+      }
+    ]
+  },
+  "packages": {
+    "HexBareiss": {
+      "nanoda_declarations": 3759,
+      "files": 1,
+      "roots": 175,
+      "lean_constants": 3759,
+      "export_bytes": 16834127,
+      "zero_root_modules": [],
+      "r02_symbols": [],
+      "run": "M01_R04_a",
+      "key": "pkg_HexBareiss",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "lemmata": {
+      "nanoda_declarations": 18789,
+      "files": 21,
+      "roots": 749,
+      "lean_constants": 18789,
+      "export_bytes": 114377670,
+      "zero_root_modules": [],
+      "r02_symbols": [],
+      "run": "M01_R04_a",
+      "key": "pkg_lemmata",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "cslib": {
+      "nanoda_declarations": 4053,
+      "files": 1,
+      "roots": 47,
+      "lean_constants": 4053,
+      "export_bytes": 15013681,
+      "zero_root_modules": [],
+      "r02_symbols": [],
+      "run": "M01_R04_a",
+      "key": "pkg_cslib",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "AbsorptionCutoff": {
+      "nanoda_declarations": 52753,
+      "files": 2,
+      "roots": 121,
+      "lean_constants": 52753,
+      "export_bytes": 361268019,
+      "zero_root_modules": [],
+      "r02_symbols": [],
+      "run": "M01_R04_a",
+      "key": "pkg_AbsorptionCutoff",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "complexitylib": {
+      "nanoda_declarations": 9835,
+      "files": 2,
+      "roots": 13,
+      "lean_constants": 9835,
+      "export_bytes": 40192491,
+      "zero_root_modules": [],
+      "r02_symbols": [],
+      "run": "M01_R04_a",
+      "key": "pkg_complexitylib",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "formal-schemes": {
+      "nanoda_declarations": 15823,
+      "files": 2,
+      "roots": 64,
+      "lean_constants": 15823,
+      "export_bytes": 75213757,
+      "zero_root_modules": [],
+      "r02_symbols": [],
+      "run": "M01_R04_a",
+      "key": "pkg_formal_schemes",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "tempered-fundamental-groups": {
+      "nanoda_declarations": 41344,
+      "files": 3,
+      "roots": 86,
+      "lean_constants": 41344,
+      "export_bytes": 332696371,
+      "zero_root_modules": [],
+      "r02_symbols": [],
+      "run": "M01_R04_a",
+      "key": "pkg_tempered_fundamental_groups",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "fixed-point-theorems": {
+      "nanoda_declarations": 28376,
+      "files": 5,
+      "roots": 115,
+      "lean_constants": 28376,
+      "export_bytes": 145179605,
+      "zero_root_modules": [],
+      "r02_symbols": [],
+      "run": "M01_R04_a",
+      "key": "pkg_fixed_point_theorems",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "StrongPNT": {
+      "nanoda_declarations": 66529,
+      "files": 8,
+      "roots": 1182,
+      "lean_constants": 66529,
+      "export_bytes": 492497940,
+      "zero_root_modules": [
+        "StrongPNT.Erdos970"
+      ],
+      "r02_symbols": [],
+      "run": "M01_R04_a",
+      "key": "pkg_StrongPNT",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "Zeta3Irrational": {
+      "nanoda_declarations": 74387,
+      "files": 9,
+      "roots": 141,
+      "lean_constants": 74387,
+      "export_bytes": 562842398,
+      "zero_root_modules": [
+        "Zeta3Irrational"
+      ],
+      "r02_symbols": [],
+      "run": "M01_R04_a",
+      "key": "pkg_Zeta3Irrational",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "belyi": {
+      "nanoda_declarations": 79369,
+      "files": 12,
+      "roots": 195,
+      "lean_constants": 79369,
+      "export_bytes": 700468011,
+      "zero_root_modules": [],
+      "r02_symbols": [],
+      "run": "M01_R04_a",
+      "key": "pkg_belyi",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "heights": {
+      "nanoda_declarations": 90244,
+      "files": 14,
+      "roots": 328,
+      "lean_constants": 90244,
+      "export_bytes": 786651286,
+      "zero_root_modules": [],
+      "r02_symbols": [],
+      "run": "M01_R04_a",
+      "key": "pkg_heights",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "rellich-kondrachov": {
+      "nanoda_declarations": 45920,
+      "files": 15,
+      "roots": 181,
+      "lean_constants": 45920,
+      "export_bytes": 292349502,
+      "zero_root_modules": [],
+      "r02_symbols": [],
+      "run": "M01_R04_a",
+      "key": "pkg_rellich_kondrachov",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "pi1": {
+      "nanoda_declarations": 66061,
+      "files": 16,
+      "roots": 390,
+      "lean_constants": 66061,
+      "export_bytes": 676682348,
+      "zero_root_modules": [],
+      "r02_symbols": [],
+      "run": "M01_R04_a",
+      "key": "pkg_pi1",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "elliptic-curves": {
+      "nanoda_declarations": 55870,
+      "files": 19,
+      "roots": 256,
+      "lean_constants": 55870,
+      "export_bytes": 570761537,
+      "zero_root_modules": [],
+      "r02_symbols": [],
+      "run": "M01_R04_a",
+      "key": "pkg_elliptic_curves",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "orbicurve-cores": {
+      "nanoda_declarations": 95674,
+      "files": 23,
+      "roots": 599,
+      "lean_constants": 95674,
+      "export_bytes": 925098430,
+      "zero_root_modules": [],
+      "r02_symbols": [],
+      "run": "M01_R04_a",
+      "key": "pkg_orbicurve_cores",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "iut": {
+      "nanoda_declarations": 96572,
+      "files": 26,
+      "roots": 771,
+      "lean_constants": 96572,
+      "export_bytes": 985561023,
+      "zero_root_modules": [],
+      "r02_symbols": [],
+      "run": "M01_R04_a",
+      "key": "pkg_iut",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "carleson": {
+      "nanoda_declarations": 53434,
+      "files": 27,
+      "roots": 1449,
+      "lean_constants": 53434,
+      "export_bytes": 345198538,
+      "zero_root_modules": [
+        "Carleson.ToMathlib.Order.ConditionallyCompleteLattice.Indexed"
+      ],
+      "r02_symbols": [],
+      "run": "M01_R04_a",
+      "key": "pkg_carleson",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "PrimeNumberTheoremAnd": {
+      "nanoda_declarations": 85633,
+      "files": 52,
+      "roots": 2400,
+      "lean_constants": 85633,
+      "export_bytes": 664524889,
+      "zero_root_modules": [
+        "PrimeNumberTheoremAnd.Catalan",
+        "PrimeNumberTheoremAnd.Erdos970",
+        "PrimeNumberTheoremAnd.SiegelZeros.HadamardSupport",
+        "PrimeNumberTheoremAnd.ZetaFive"
+      ],
+      "r02_symbols": [
+        "CatalanPNT.vonMangoldt_cheby",
+        "Erdos970.vonMangoldt_cheby",
+        "vonMangoldt_cheby",
+        "ZetaFivePNT.vonMangoldt_cheby"
+      ],
+      "run": "M01_R04_a",
+      "key": "pkg_PrimeNumberTheoremAnd",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "gromov": {
+      "nanoda_declarations": 84889,
+      "files": 60,
+      "roots": 884,
+      "lean_constants": 84889,
+      "export_bytes": 729135955,
+      "zero_root_modules": [
+        "Gromov.Laplace"
+      ],
+      "r02_symbols": [
+        "GeneratesNS.F_n_conv_mu_lim"
+      ],
+      "run": "M01_R04_a",
+      "key": "pkg_gromov",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "schoenflies-lean": {
+      "nanoda_declarations": 39332,
+      "files": 66,
+      "roots": 4722,
+      "lean_constants": 39332,
+      "export_bytes": 256169716,
+      "zero_root_modules": [],
+      "r02_symbols": [],
+      "run": "M01_R04_a",
+      "key": "pkg_schoenflies_lean",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "ClassFieldTheory": {
+      "nanoda_declarations": 121485,
+      "files": 79,
+      "roots": 1008,
+      "lean_constants": 121485,
+      "export_bytes": 1212741695,
+      "zero_root_modules": [
+        "ClassFieldTheory.GlobalClassFieldTheory.Reciprocity.LocalGlobalArtinCompatibility.FinitePadicAuxiliaryField"
+      ],
+      "r02_symbols": [
+        "CyclicCohomology.ProfiniteCohomology.Herbrand.rightRegularFunctionHerbrandHMinusOne",
+        "CyclicCohomology.ProfiniteCohomology.Herbrand.rightRegularFunctionHerbrandH0"
+      ],
+      "run": "M01_R04_i",
+      "key": "pkg_ClassFieldTheory",
+      "replay_mode": "interpreted",
+      "split": false
+    },
+    "oka": {
+      "nanoda_declarations": 134705,
+      "files": 84,
+      "roots": 2303,
+      "lean_constants": 134705,
+      "export_bytes": 1595504733,
+      "zero_root_modules": [
+        "Oka.Algebra.Category.ModuleCat.Presheaf.Submodule",
+        "Oka.Algebra.Category.ModuleCat.Sheaf.Submodule"
+      ],
+      "r02_symbols": [],
+      "run": "M01_R04_j",
+      "key": "pkg_oka",
+      "replay_mode": "native",
+      "split": false
+    },
+    "AINTLIB": {
+      "nanoda_declarations": 116548,
+      "files": 156,
+      "roots": 4899,
+      "lean_constants": 116548,
+      "export_bytes": 1230529509,
+      "zero_root_modules": [
+        "HasseWeil.Foundation.WronskianAux.CNorm"
+      ],
+      "r02_symbols": [
+        "HasseWeil.Ring.ord_finset_prod"
+      ],
+      "run": "M01_R04_k",
+      "key": "pkg_AINTLIB",
+      "replay_mode": "native",
+      "split": false
+    }
+  },
+  "auto_submit": false,
+  "submitted": false
+}
